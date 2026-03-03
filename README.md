@@ -1,2 +1,2 @@
 # healthmubarak-app
-HealthMubarak is a Flutter-based Android application for managing healthy food sales, subscriptions, and delivery operations.
+HealthMubarak is a Flutter-based Android application for managing healthy food sales, subscriptions, and delivery operations. The system includes role-based access for Admin, User, and Delivery Boy with OTP authentication, Firebase backend integration, subscription billing automation, order management, device session control, and WhatsApp notification integration. Designed for low maintenance, real-time data sync, and scalable local business operations.
