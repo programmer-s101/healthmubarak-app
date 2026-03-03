@@ -1,0 +1,417 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👥 HealthMubarak – Admin Section 2: Users – Complete User Flow & Functionality
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This section enables the Admin to fully manage users, monitor order/payment status, track balances, confirm payments, and maintain clean financial records.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 MAIN USERS LIST VIEW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔎 Smart Search Bar (Top of Page)
+
+• A live search input field is placed at the top.
+• Admin can search using:
+– User ID
+– User Name
+– Phone Number
+
+Search Behavior:
+
+• Real-time filtering while typing
+• Matching users automatically move to the top of the list
+• Partial matches are supported
+• No need to press enter
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Global Pending Bill Button
+
+At the top of Users page:
+
+🔘 Send Pending Bills to All Users
+
+Function:
+• Sends only pending order payments
+• Message format should be clean and readable.
+
+Recommended Format and it will be editable for the admin:
+
+Pending Order Payment Details
+
+1 kg Haldi – 400
+1 kg Haldi – 400
+0.5 kg Haldi – 200
+2 kg Pink Salt – 170
+200 gm Triphala – 120
+200 gm Moringa – 160
+
+Total Due = 1850/-
+
+Payment Methods:
+Google Pay / PhonePe
+7995482519
+UPI ID: kghouse001@okicici
+
+After payment, please send the receipt on this WhatsApp.
+
+This action must also show a confirmation popup before sending.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+All billing messages must:
+• Be editable before sending
+• Support dynamic calculation per user
+• Be sent via WhatsApp API
+• Maintain clean formatting for readability
+
+
+━━━━━━━━━━━━━━━━━━━━
+📊 User List Display Format
+
+Each row displays:
+
+• User ID
+• Name
+• Status
+
+━━━━━━━━━━━━━━━━━━━━
+📌 Status Logic (Priority-Based System)
+
+Status must follow strict priority:
+
+1️⃣ If user has any order pending → Show: “Order Pending”
+2️⃣ If no order pending but payment balance > 0 → Show: “Payment Pending”
+3️⃣ If both exist → Show only “Order Pending” (higher priority)
+4️⃣ If no order pending and balance = 0 → Show: “Clear”
+
+Sorting Rule of List:
+
+• Order Pending users at top
+• Then Payment Pending users
+• Then Clear users
+
+This ensures admin focuses on urgent users first.
+
+━━━━━━━━━━━━━━━━━━━━
+🗑 Delete User
+
+• Admin can delete a user completely from system
+• Confirmation popup appears: Yes / No
+• If Yes →
+– User removed permanently
+– User must Sign Up again to use platform
+• If No → No action
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 USER PROFILE PAGE (Clickable User Row)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+When admin clicks any user → Open User Profile Page.
+
+This page contains 3 structured sections.
+
+━━━━━━━━━━━━━━━━━━━━
+🧾 Section 1 – User Information (Top Section)
+
+Displays complete stored data:
+
+• User ID
+• Name
+• Address
+• Phone Number
+• Email Address
+• Any additional stored fields
+
+Read-only view for monitoring.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Create Order on Behalf of User
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Inside every user profile, there will be a button:
+
+➕ Create Order
+
+This button allows the Admin to place an order on behalf of that user (for example, when the user gives order verbally or via call).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛒 Flow After Clicking “Create Order”
+
+1️⃣ System opens the same item listing interface as shown on the User side.
+2️⃣ Admin can:
+• Browse items
+• Select items
+• Adjust quantity using stepper (respecting min/max/step rules)
+• Add multiple items to cart
+
+3️⃣ Admin proceeds to Cart screen.
+4️⃣ In Cart screen:
+• Adjust quantities
+• Remove items if needed
+• Add optional note/message (e.g., “Urgent delivery”)
+
+5️⃣ Click “Place Order”
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+📦 Order Processing Logic
+
+• Order is created under that specific user’s account.
+• Order status = Pending
+• Order appears in:
+– Admin → Orders section
+– User → Order History
+• Balance/payment tracking works exactly like normal user order.
+
+If WhatsApp notification for new order is enabled:
+• Admin will still receive order notification (optional configuration).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔒 Important Rules
+
+• Pricing formula remains same
+• Stock/quantity limits must apply
+• Order date = current date
+• Created by field = "Admin" (for internal tracking)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Purpose of This Feature
+
+✔ Allows offline/verbal orders
+✔ Helps elderly or non-technical customers
+✔ Maintains proper system record
+✔ Keeps payment tracking accurate
+✔ Avoids manual notebook entries
+
+
+
+━━━━━━━━━━━━━━━━━━━━
+📑 Section 2 – Order & Payment Tabs (Middle Section)
+
+Contains two tabs:
+
+📜 Order History
+💳 Payment History
+
+Default Open Tab: Payment History
+
+━━━━━━━━━━━━━━━━━━━━
+📜 Order History Tab
+
+Displays:
+
+Serial Number – Item Name – Order Status
+
+Order Status Rules:
+
+• Delivered → Show green check mark
+• Not Delivered → Show “Pending”
+
+Sorting Rule:
+
+• Latest orders at top
+• Older orders at bottom
+
+━━━━━━━━━━━━━━━━━━━━
+💳 Payment History Tab
+
+Displays:
+
+Serial Number – Item Name – Quantity with Measurement – Amount
+
+Example:
+
+1   Moringa        100 g      200
+2   Eggs           2 Tray     550
+
+Summary Section Below List:
+
+Total Amount
+Amount Paid
+Balance
+
+Sorting Rule:
+
+• Older items first
+• Newer items at bottom
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💰 Section 3 – Manual Payment Entry (Bottom Section)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This section allows admin to record payments received offline (Cash, UPI, etc.).
+
+🔢 Enter Amount Field
+• Admin enters amount paid by user
+
+━━━━━━━━━━━━━━━━━━━━
+✅ Confirm Payment Button
+
+Behavior:
+
+• Disabled if amount field is empty
+• On click → Confirmation popup (Yes / No)
+
+If Yes:
+
+• Entered amount is added to “Amount Paid”
+• Balance recalculates instantly
+• Revert Payment button becomes enabled
+
+If No:
+
+• No change occurs
+
+━━━━━━━━━━━━━━━━━━━━
+↩ Revert Payment Button (Session-Based Undo Feature)
+
+Purpose:
+
+• Works like Ctrl + Z
+• Only reverts the last confirmed payment in the current session
+
+Behavior Rules:
+
+• Disabled by default
+• Enabled only after Confirm Payment is executed
+• On click → Confirmation popup (Yes / No)
+
+If Yes:
+
+• Deduct the last added payment amount
+• Restore previous Amount Paid
+• Restore previous Balance
+• Disable Revert button again
+
+If No:
+
+• No action
+
+Important Limitation:
+
+• Revert works only within current session
+• Once page is refreshed or session ends → Revert history clears
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💰 PAYMENT FLOW EXAMPLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Example 1 – Initial State
+
+Total Amount   750
+Amount Paid    0
+Balance        750
+
+Admin enters 50 → Confirms
+
+Updated:
+
+Total Amount   750
+Amount Paid    50
+Balance        700
+
+━━━━━━━━━━━━━━━━━━━━
+
+Later user orders more items:
+
+Total Amount   1350
+Amount Paid    50
+Balance        1300
+
+Admin enters 1500 → Confirms
+
+Updated:
+
+Total Amount   1350
+Amount Paid    1550
+Balance        -200
+
+Negative balance indicates advance payment.
+
+━━━━━━━━━━━━━━━━━━━━
+
+Later user orders again:
+
+Total Amount   1650
+Amount Paid    1550
+Balance        100
+
+System automatically adjusts balance dynamically.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🧹 Automatic Cleanup Rule (After One Week)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Condition:
+
+If Balance ≤ 0 for one full week:
+
+• Remove related items from Payment History
+• Remove related items from Order History
+
+This ensures:
+
+• Old settled transactions are cleared
+• System remains lightweight
+• Only active dues remain visible
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔘 View Subscribed Item Details Button
+
+• This button must be visible only if the user has an active subscription.
+• If no subscription exists, the button remains disabled.
+
+On clicking “View Subscribed Item Details”:
+
+A read-only popup modal opens displaying the current month’s subscription history in sheet format.
+
+Top Section
+• Item Name
+• Current Month
+
+Table Format
+
+| Date    | Quantity |
+| ------- | -------- |
+| 01 Sept | 1 L      |
+| 02 Sept | 1 L      |
+| 03 Sept | 0.5 L    |
+| ...     |          |
+
+Bottom Summary
+
+• Total Quantity
+• Total Price
+
+This modal is:
+• View-only (not editable)
+• Has a “Share” button
+• Share works like normal device sharing (WhatsApp, PDF, etc.)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Complete Admin – Users Flow Summary
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open Users Section
+→ Live Search Users
+→ View Sorted by Priority
+→ Click User
+→ Monitor Orders
+→ Monitor Payments
+→ Confirm Offline Payment
+→ Optional Revert (Session Only)
+→ Automatic Cleanup After Settlement
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+All logic ensures:
+
+✔ Clear financial tracking
+✔ Priority-based management
+✔ Safe undo mechanism
+✔ Clean long-term data maintenance
+✔ Simple yet powerful admin control

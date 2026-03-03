@@ -1,0 +1,182 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔁 HealthMubarak – Admin Section 4: Subscription – Complete Flow
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This section allows Admin to manage recurring item subscriptions and delivery routes.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔁 Admin → Section 4: Subscription (Billing Enhancement)
+
+🔘 Send Bill to All Users Button
+
+When clicked:
+A message preview modal opens with an editable sample message.
+If admin does not edit, the default template is sent.
+
+Phone number and UPI ID inside the message must be clickable.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+📩 Default Subscription Billing Message Format
+
+Health Mubarak
+
+Milk Billing Details
+September
+
+36.5 L × 100 = 3650/-
+
+You can pay via:
+Google Pay / PhonePe
+7995482519
+UPI ID: kghouse001@okicici
+
+After payment, please send the receipt on this WhatsApp.
+
+Note: Last due date is 5th of this month. Please pay on time.
+
+Thank you
+HealthMubarak
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+☑ Additional Toggle Before Sending
+
+Above the Send button, there must be a toggle:
+
+☐ Include Other Pending Order Payments
+
+If enabled, the message will append a separate section:
+
+Other Pending Orders
+
+1 kg Haldi – 400
+1 kg Haldi – 400
+0.5 kg Haldi – 200
+2 kg Pink Salt – 170
+200 gm Triphala – 120
+200 gm Moringa – 160
+
+Total = 1850/-
+
+Then final section:
+
+Grand Total = Subscription Amount + Other Orders Amount
+
+Example:
+Milk Total = 3650
+Other Orders = 1850
+Grand Total = 5500/-
+
+Send button must have confirmation popup before final dispatch.
+
+All billing messages must:
+• Be editable before sending
+• Support dynamic calculation per user
+• Be sent via WhatsApp API
+• Maintain clean formatting for readability
+
+
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛣 Route Management
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+At top of page:
+
+List of existing Routes displayed
+Example: Route1, Route2, Route3
+
+➕ Add Route Button
+
+On click:
+
+• Admin enters Route Name
+• Saves route
+• Route becomes available in dropdown selections
+
+Routes behave like Enum values and are selectable when subscribing users.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+➕ Subscribe Item to User – Flow
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Subscribe Item Button available on page.
+
+On click:
+
+Step 1 – Item Selection
+
+• Displays full item list (same as user item list)
+• Only one item selectable at a time
+
+After selecting item:
+
+Automatically navigates to cart-style configuration section.
+
+Step 2 – Quantity Adjustment
+
+• Admin adjusts quantity
+• Quantity rules follow item configuration
+– Minimum
+– Maximum
+– Step Size
+
+Step 3 – Subscription Configuration
+
+Admin sets:
+
+👤 User Selection (Dropdown list of all users)
+🛣 Route Selection (Dropdown list of routes)
+
+Step 4 – Subscribe Button
+
+On click:
+
+• Confirmation popup shows complete summary:
+– User Name
+– Item Name
+– Quantity
+– Starting Date
+– Route
+
+If Yes →
+• Subscription saved in database
+
+If No →
+• No action
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 Subscription Profiles Display
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Below the subscription creation section:
+
+Scrollable list of Subscription Cards displayed.
+
+Each Subscription Card shows:
+
+Serial Number
+User Name
+Subscribed Item
+Quantity per Day
+Route
+Starting Date
+
+These cards represent active subscriptions.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Subscription Flow Summary
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Subscription Section:
+
+Manage Routes
+→ Add Route
+→ Select Item
+→ Configure Quantity
+→ Select User & Route
+→ Confirm Subscription
+→ View Active Subscription Cards
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

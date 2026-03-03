@@ -1,0 +1,126 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚚 HealthMubarak – Admin Section 5: Delivery Boy Management – Complete Flow & Functionality
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This section allows the Admin to securely create, manage, and control Delivery Boy accounts.
+
+Only Admin has permission to add or remove delivery staff.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 Delivery Boy Management Page
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+At the top of the page:
+
+• Total Delivery Boys Count (numeric display)
+• Add Delivery Boy Button
+
+Below this, a structured list of all delivery boys is displayed.
+
+Each row contains:
+
+Serial Number
+Delivery Boy Name
+Phone Number
+Status (Active / Logged In / Inactive)
+Delete Button
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+➕ Add Delivery Boy – Secure Creation Flow
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+When Admin clicks Add Delivery Boy:
+
+Step 1 – Enter Details
+
+Admin must enter:
+
+• Delivery Boy Name
+• Phone Number
+
+Step 2 – OTP Verification
+
+• System sends OTP to the entered phone number
+• Admin enters the OTP received by delivery boy
+• System verifies OTP
+
+If OTP is correct:
+
+• Delivery Boy credentials are created
+• Name and phone number are saved in database
+• Account becomes Active
+
+If OTP is incorrect:
+
+• Error message displayed
+• Account is not created
+
+This ensures phone authenticity and secure access.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔐 Delivery Boy Login Credentials
+
+Delivery Boy login method:
+
+• Name
+• Phone Number
+
+These must match the credentials saved by Admin.
+
+Multiple delivery boys can be added using the same process.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🗑 Delete Delivery Boy – Control Flow
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Admin can delete any delivery boy account.
+
+When Delete is clicked:
+
+• Confirmation popup appears (Yes / No)
+
+If Yes:
+
+• Delivery Boy account permanently removed from database
+• If that delivery boy is currently logged in →
+– System forces automatic logout immediately
+– Access revoked instantly
+
+If No:
+
+• No action performed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ Real-Time Logout Rule
+
+If Admin deletes a delivery boy while the delivery boy is logged in:
+
+• Active session is terminated
+• Delivery boy is redirected to Login Page
+• Further actions are blocked
+
+This ensures system security and admin control.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 Delivery Boy Management Summary
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Admin Flow:
+
+Open Delivery Boy Section
+→ View Total Count
+→ Add Delivery Boy (Name + Phone + OTP Verification)
+→ Credentials Stored Securely
+→ Delivery Boy Can Login
+→ Delete Delivery Boy if Required
+→ Automatic Logout if Active
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+System Guarantees:
+
+✔ Secure OTP-based account creation
+✔ Multiple delivery boys supported
+✔ Instant access control
+✔ Forced logout on deletion
+✔ Clean and manageable staff system

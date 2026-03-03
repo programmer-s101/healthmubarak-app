@@ -1,0 +1,259 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📦 HealthMubarak – Admin Section 3: Orders – Complete Flow & Functionality
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This section allows the Admin to monitor, manage, edit, and complete all user orders efficiently with real-time notifications.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 Orders Main Page
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔢 Top Summary Field
+
+At the top of the page:
+
+Total Orders Pending
+
+• Displays numeric count of all orders with status = Pending
+• Updates automatically whenever order status changes
+
+━━━━━━━━━━━━━━━━━━━━
+📋 Orders List View
+
+Below the summary, a structured list of order profiles is displayed.
+
+Each row contains:
+
+Serial Number
+User Name
+Ordered Date
+Items (comma separated)
+Status
+
+Example:
+
+1   Sohail   15/Feb/2026   Moringa, Honey, Oil   Pending
+2   Rehan    13/Feb/2026   Ashwagandha, Jaggery  Completed
+
+Sorting Rule:
+
+• Pending orders appear first
+• Completed orders appear after
+• Within same status → Latest order first
+
+━━━━━━━━━━━━━━━━━━━━
+📲 Automatic WhatsApp Notification to Admin
+
+Whenever a new order is placed:
+
+• System automatically sends WhatsApp message to Admin
+• Message includes:
+– User Name
+– Ordered Items
+– Order Date
+– Direct clickable link
+
+Clicking the link:
+
+• Opens the specific Order Detail Page directly
+
+This ensures instant awareness and quick action.
+
+━━━━━━━━━━━━━━━━━━━━
+👆 Clickable Order Profile
+
+Each order row is clickable.
+
+On click:
+
+• Opens Order Detail Page
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📄 Order Detail Page
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This page displays complete information.
+
+🧾 Order Information
+
+• Order ID
+• Ordered Date
+• List of Items
+• Quantity of each item
+• Item price
+• Total Amount
+
+👤 User Information
+
+• User ID
+• Name
+• Address
+• Phone Number
+• Email
+
+━━━━━━━━━━━━━━━━━━━━
+✏ Editable Order Capability
+
+Admin can:
+
+• Remove any item
+• Adjust item quantity
+• Modify order according to stock availability
+
+Behavior:
+
+• Once any modification is made → Save Button becomes enabled
+• Before changes → Save Button disabled
+
+━━━━━━━━━━━━━━━━━━━━
+💾 Save Button
+
+On click:
+
+• Confirmation popup appears
+• If Yes →
+– Changes saved in database
+– Changes reflected on user side
+• If No → No update
+
+━━━━━━━━━━━━━━━━━━━━
+✅ Complete Order Button
+
+On click:
+
+• Confirmation popup appears
+• If Yes →
+– Order status marked as Completed
+– Pending count updates automatically
+
+━━━━━━━━━━━━━━━━━━━━
+💬 WhatsApp Notification to User (Conditional)
+
+After marking order as Completed:
+
+System checks latest Payment Status.
+
+If Balance ≤ 0
+→ No message sent
+
+If Balance > 0
+→ WhatsApp message sent to user
+
+Message includes:
+
+• Full Payment History
+• Total Amount
+• Amount Paid
+• Current Balance Due
+
+This ensures proper payment follow-up only when necessary.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔁 HealthMubarak – Admin Section 4: Subscription – Complete Flow
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This section allows Admin to manage recurring item subscriptions and delivery routes.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛣 Route Management
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+At top of page:
+
+List of existing Routes displayed
+Example: Route1, Route2, Route3
+
+➕ Add Route Button
+
+On click:
+
+• Admin enters Route Name
+• Saves route
+• Route becomes available in dropdown selections
+
+Routes behave like Enum values and are selectable when subscribing users.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+➕ Subscribe Item to User – Flow
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Subscribe Item Button available on page.
+
+On click:
+
+Step 1 – Item Selection
+
+• Displays full item list (same as user item list)
+• Only one item selectable at a time
+
+After selecting item:
+
+Automatically navigates to cart-style configuration section.
+
+Step 2 – Quantity Adjustment
+
+• Admin adjusts quantity
+• Quantity rules follow item configuration
+– Minimum
+– Maximum
+– Step Size
+
+Step 3 – Subscription Configuration
+
+Admin sets:
+
+📅 Starting Date
+👤 User Selection (Dropdown list of all users)
+🛣 Route Selection (Dropdown list of routes)
+
+Step 4 – Subscribe Button
+
+On click:
+
+• Confirmation popup shows complete summary:
+– User Name
+– Item Name
+– Quantity
+– Starting Date
+– Route
+
+If Yes →
+• Subscription saved in database
+
+If No →
+• No action
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 Subscription Profiles Display
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Below the subscription creation section:
+
+Scrollable list of Subscription Cards displayed.
+
+Each Subscription Card shows:
+
+Serial Number
+User Name
+Subscribed Item
+Quantity per Day
+Route
+Starting Date
+
+These cards represent active subscriptions.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Orders & Subscription Flow Summary
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Orders Section:
+
+View Pending Count
+→ Monitor Orders
+→ Receive WhatsApp Alert
+→ Edit Order if Required
+→ Save Changes
+→ Complete Order
+→ Conditional WhatsApp Payment Reminder
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

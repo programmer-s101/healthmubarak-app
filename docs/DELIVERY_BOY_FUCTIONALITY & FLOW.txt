@@ -1,0 +1,179 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚚 DELIVERY BOY – USER FLOW & FUNCTIONALITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔐 Login & Redirection
+
+• On successful login → Redirected to Dashboard
+• Default landing section after every login → Dashboard
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 2️⃣ Main Dashboard Structure
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The dashboard contains two primary tabs:
+
+📦 Subscription Tab
+📋 Orders Tab (reserved for future order handling)
+
+Default landing tab after login: Subscription Tab
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📦 Subscription Tab – Detailed Functional Flow
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔽 Step 1: Route Selection
+
+At the top of the page:
+
+Route Dropdown contains:
+• Individual Routes
+• “All” Option (to fetch users from all routes)
+
+Functional Rule:
+• Route selection is mandatory
+• Data loads only after a route is selected
+
+━━━━━━━━━━━━━━━━━━━━
+📅 Step 2: Date Selection
+
+Placed beside Route Dropdown.
+
+Date Dropdown displays:
+• Only dates from the current month
+• Only dates for which entries already exist in database
+• Format: 04-Mar-2025
+
+First Dropdown Option:
+➕ Add New Entry
+
+Remaining Options:
+• Previously saved dates
+• Sorted with latest date first
+
+Date selection is mandatory before proceeding.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔄 3️⃣ Flow After Selection
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🆕 Case 1 – Add New Entry Selected
+
+📆 Date Field Behavior
+• Automatically filled with current date
+• Editable (if backdated entry is allowed by system rules)
+
+📋 User List Loading
+
+After selecting:
+• Route (or All)
+• Add New Entry
+
+System displays structured list:
+
+S.No | User Name | Subscribed Item | Quantity
+
+Data Logic:
+• If specific route selected → Only users in that route are shown
+• If “All” selected → Users from all routes are displayed
+
+━━━━━━━━━━━━━━━━━━━━
+📦 Quantity Entry
+
+Delivery boy interaction is restricted to Quantity field only.
+
+Quantity Input Type:
+• Dropdown (manual typing not allowed)
+• Values dynamically generated based on:
+– Minimum purchase quantity
+– Maximum purchase quantity
+
+Purpose:
+• Prevents manual errors
+• Speeds up data entry
+• Maintains quantity control compliance
+
+━━━━━━━━━━━━━━━━━━━━
+💾 Save Action
+
+At bottom of page:
+
+🟢 Save Button
+
+On Click:
+• Confirmation popup appears:
+“Are you sure you want to save this entry?”
+
+If Confirmed → Data saved to database
+If Cancelled → Remain on page without saving
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✏️ Case 2 – Existing Date Selected
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+When a previously saved date is selected:
+
+📥 System Behavior
+• Data fetched from database
+• Date field is pre-filled
+• Date field is not editable
+
+📋 Displayed Structure
+S.No | User Name | Subscribed Item | Quantity
+
+Only Quantity field is editable.
+
+━━━━━━━━━━━━━━━━━━━━
+🔁 Quantity Editing Flow
+
+When delivery boy modifies a quantity value:
+
+• Immediate confirmation popup appears:
+“Do you want to update this quantity?”
+
+If Confirmed:
+• Value updated in UI
+• Change marked for saving
+
+If Cancelled:
+• Quantity reverts to previous value
+
+━━━━━━━━━━━━━━━━━━━━
+💾 Final Update
+
+After editing required entries:
+
+Delivery boy clicks Update / Save Button
+
+Final Confirmation Popup:
+“Are you sure you want to update entries for this date?”
+
+On Confirmation → Database updated
+On Cancel → No changes saved
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔐 Validation & System Rules
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Route selection is mandatory
+• Date selection is mandatory
+• Quantity cannot be empty
+• Save button remains disabled until all required fields are valid
+• Duplicate entry for same route + same date should not be allowed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Complete Delivery Flow Summary
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Landing Page
+→ Sign In (Name + Phone validation)
+→ Redirect to Dashboard
+→ Open Subscription Tab
+→ Select Route
+→ Select Date (Add New or Existing)
+→ Enter or Edit Quantities
+→ Confirm
+→ Save / Update
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

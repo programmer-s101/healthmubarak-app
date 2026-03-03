@@ -1,0 +1,55 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👑 ADMIN – FUNCTIONALITY & FLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔐 Login & Redirection
+
+• On successful login → Redirected to Dashboard
+• Default landing section after every login → Users Page
+
+This ensures quick access to customer management.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Admin Dashboard – Left Panel Layout (Mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A Left Slide Panel (Drawer Menu) is a clean and professional option for mobile.
+
+🔹 Layout Structure
+
+Top App Bar
+• Left side → ☰ Menu Icon
+
+Left Slide Panel (Hide / Unhide)
+• Opens when tapping ☰
+• Closes on swipe or tap outside
+
+Panel contains:
+
+📦 Items
+👥 Users
+📑 Orders
+🔁 Subscription
+🚚 Delivery Boy
+
+━━━━━━━━━━━━━━━━━━━━
+🔹 How Flow Remains Smooth
+
+• Current page stays active in background
+• Tap any section → Instant switch
+• No deep back navigation
+• Active section highlighted in panel
+• Panel auto-closes after selection
+
+━━━━━━━━━━━━━━━━━━━━
+🔹 Advantages
+
+✔ Clean screen (more content space)
+✔ All sections in one place
+✔ Easy direct switching
+✔ Scalable (future sections can be added)
+✔ Familiar mobile pattern
+
+━━━━━━━━━━━━━━━━━━━━
+
+For a admin who has many sections, a Left Drawer Menu is perfectly suitable and keeps everything organized while allowing direct switching without cluttering the bottom.

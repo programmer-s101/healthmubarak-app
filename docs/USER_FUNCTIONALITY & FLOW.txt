@@ -1,0 +1,230 @@
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 USERS / CUSTOMERS – FUNCTIONALITY & FLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔐 Login & Redirection
+
+• On successful login → Redirected to Dashboard
+• Default landing section after every login → Items Page
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🏠 Main Pages Accessible to Users
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Users have access to three core sections:
+
+1️⃣ Items Page
+2️⃣ Cart Page
+3️⃣ Status Section
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛍️ 1. Items Page – Structure & Behavior
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔝 Sticky Header (Always Visible)
+
+The top navigation bar remains fixed even while scrolling and contains:
+
+🛒 Cart Button
+📊 Status Button
+🔎 Smart Search Bar (Top of Page)
+
+• A live search input field is placed at the top.
+• Admin can search using:
+– User ID
+– User Name
+– Phone Number
+
+Search Behavior:
+
+• Real-time filtering while typing
+• Matching users automatically move to the top of the list
+• Partial matches are supported
+• No need to press enter
+
+
+These must remain visible at all times for quick access.
+
+━━━━━━━━━━━━━━━━━━━━
+📦 Items Listing
+
+• All available items are displayed below the header.
+• Each item is presented inside a structured Item Card.
+
+━━━━━━━━━━━━━━━━━━━━
+🧾 Item Card Structure
+
+Each card contains:
+
+• Item Name
+• Item Image
+• Price + Unit (combined format)
+Example:
+₹400 / 1 Kg
+₹120 / 1 Tray
+
+• Add to Cart Button
+
+━━━━━━━━━━━━━━━━━━━━
+➕ Add to Cart – Functional Behavior
+
+When user clicks Add to Cart:
+
+✅ Functional Rules
+• Item is added to the cart
+• Same item cannot be added again from Items Page
+
+🎨 UI Changes on Item Card
+• Display indicator: ✓ In Cart
+• Replace Add to Cart button with Go to Cart
+• Clicking Go to Cart redirects to Cart Page
+
+✨ Visual Feedback
+The item card must clearly indicate it is already added:
+• Highlighted border
+• Light background tint
+• Checkmark badge
+• Slight visual emphasis change
+
+This ensures the user immediately understands the item is already in their cart.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛒 2. Cart Page – Structure & Pricing Logic
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 Cart Layout
+
+Each cart item row contains:
+
+• Item Name
+• Price
+• Quantity Adjustment
+– Stepper buttons (+ / –)
+– Only visible if quantityAdjustment = true for that item
+• Remove Button
+
+🔄 Quantity Handling
+• Quantity updates directly in cart
+• Price recalculates instantly
+
+━━━━━━━━━━━━━━━━━━━━
+💰 Pricing Logic
+
+Price must always be calculated using the formula:
+
+(final_quantity ÷ base_quantity) × base_price
+
+This logic applies consistently across all items and all quantity changes.
+
+━━━━━━━━━━━━━━━━━━━━
+📝 Order Message Box
+
+Located in the Order Summary section.
+
+• Optional field
+• Accepts only plain text
+• Message is sent along with the order
+
+Purpose:
+Allows the user to send special instructions.
+
+Example:
+“As I ordered 6 kg haldi, please make 3 packets of 2 kg each.”
+
+━━━━━━━━━━━━━━━━━━━━
+✅ Place Order
+
+• User clicks Place Order
+• Confirmation popup appears
+• On confirmation → Order is placed
+• Order details sent to Admin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 3. Status Section – Structure & Logic
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This section contains three structured areas.
+
+━━━━━━━━━━━━━━━━━━━━
+🧍 Section 1 – User Profile Details (Top Section)
+
+Displays:
+• User ID
+• Name
+• Address
+• Phone Number
+• Email
+• Any additional stored user data
+
+━━━━━━━━━━━━━━━━━━━━
+📑 Section 2 – Middle Tab Section
+
+Contains two tabs:
+
+📜 Order History
+💳 Payment History (Default Open Tab)
+
+━━━━━━━━━━━━━━━━━━━━
+📜 Order History Tab
+
+Displays list in format:
+
+Serial Number – Item Name – Order Status
+
+Status Behavior:
+• Delivered → Green checkmark displayed
+• Not Delivered → “Pending” shown
+
+Sorting Rule:
+• Latest orders appear at top
+• Older orders move downward
+
+━━━━━━━━━━━━━━━━━━━━
+💳 Payment History Tab
+
+Displays list in format:
+
+Serial Number – Item Name – Quantity with Measurement – Amount
+
+Example:
+
+1   Moringa   100 g     200
+2   Eggs      2 Tray    550
+
+Summary Section Below List:
+
+Total Amount     750
+Amount Paid      300
+Balance          450
+
+Sorting Rule:
+• Older entries appear first
+• Newest entries appear at bottom
+
+━━━━━━━━━━━━━━━━━━━━
+🧹 Automatic Data Cleanup Rule
+
+After one week:
+
+If Balance ≤ 0
+• Remove those items from Payment History
+• Remove those items from Order History
+
+This ensures clean and updated records.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Complete User Flow Summary
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Landing Page
+→ Sign Up / Sign In
+→ Redirect to Items Page
+→ Add Items to Cart
+→ Manage Quantity in Cart
+→ Add Optional Order Message
+→ Place Order
+→ Track Orders & Payments in Status Section
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

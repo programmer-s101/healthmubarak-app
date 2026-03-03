@@ -1,0 +1,147 @@
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔐 HealthMubarak – Authentication & Login System (Final Structure)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 Objective
+
+Simple OTP-based login system with automatic role detection, device control rules, and no repeated login unless app is reinstalled or session is expired.
+
+Only Users can self-register.
+Admin and Delivery Boy are pre-created by Admin or System.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+📲 Login & Signup Flow
+
+🆕 User Signup
+
+Fields Required:
+• Full Name
+• Mobile Number
+
+Flow:
+1️⃣ User enters name and phone number
+2️⃣ OTP is sent to phone
+3️⃣ OTP verification successful
+4️⃣ Account created in database with role = "user"
+5️⃣ Redirect to User Home
+
+No password system. OTP-based authentication only.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔁 Sign In (All Roles)
+
+Sign-in Modal Contains:
+• Single Field → Enter Registered Mobile Number
+
+Flow:
+1️⃣ User/Admin/Delivery enters mobile number
+3️⃣ System checks database for that number
+4️⃣ Role is identified automatically
+5️⃣ Redirect to respective dashboard
+
+Role Mapping:
+
+If role = admin → Admin Dashboard
+If role = delivery → Delivery Panel
+If role = user → User Home
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+👑 Admin Registration Logic
+
+• Admin credentials are manually inserted in database by developer.
+• Admin does NOT sign up.
+• Admin only signs in using registered phone number + OTP.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚚 Delivery Boy Registration Logic
+
+• Admin adds Delivery Boy inside Admin Panel.
+• Required Fields:
+– Name
+– Phone Number
+– OTP verification during registration
+
+• Role saved as "delivery" in database.
+• Delivery Boy can then sign in using phone number + OTP.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Session Management Rules
+
+If already logged in on same device:
+• No need to re-login.
+• Auto-login using stored session token.
+
+User must login again only if:
+• App is reinstalled
+• Cache cleared
+• Admin forces logout
+• Device limit exceeded
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔒 Device Restriction Rules
+
+👑 Admin
+• Allowed only 1 device login at a time
+• If login on new device → Previous device auto-logout
+
+🚚 Delivery Boy
+• Allowed only 1 device login at a time
+• New login → Previous session terminated automatically
+
+🛒 User
+• Allowed up to 5 devices simultaneously
+• On 6th login → Oldest session auto-logout
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🧠 How Device Control Works (Technical Logic)
+
+In database, store:
+
+• userId
+• role
+• activeDevices[] (array of device IDs)
+• lastLoginDevice
+
+On login:
+
+If role = admin or delivery:
+→ Replace active device
+→ Remove previous session token
+
+If role = user:
+→ If activeDevices < 5 → Allow
+→ If activeDevices = 5 → Remove oldest → Add new
+
+Sessions handled via Firebase Authentication + Firestore validation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔐 Security Logic
+
+• OTP authentication via Firebase Authentication
+• Role stored in Firestore
+• Role-based UI rendering
+• Backend rules restrict data access per role
+• Forced logout triggered if device removed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Final Authentication Summary
+
+• One APK
+• Automatic role detection
+• Admin & Delivery → Single device only
+• User → Max 5 devices
+• Persistent login unless app reinstalled or forced logout
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This structure ensures:
+
+✔ Simple login
+✔ High security
+✔ Controlled access
+✔ No password management
+✔ Clean role-based redirection
+✔ Professional session handling
+
+This section is now complete and ready for development implementation.

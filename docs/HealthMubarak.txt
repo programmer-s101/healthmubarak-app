@@ -1,0 +1,133 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🥗 HealthMubarak – Development Brief
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Project Overview
+
+HealthMubarak is a mobile-based application designed for a local healthy food business.
+The system must be simple, fast, and easy to use for:
+
+👑 Admin
+🛒 Users (Customers)
+🚚 Delivery Boy
+
+The goal is smooth order management, subscription handling, delivery tracking, and smart payment balance calculation with minimal maintenance cost.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Platform & Technology Stack
+
+App Type
+• Mobile Application (Android)
+• Built using Flutter
+• Distributed via Direct APK (no Play Store required)
+
+Backend & Database
+• Firebase (Google Cloud)
+• Cloud Firestore – Database
+• Firebase Authentication – OTP login
+• Firebase Cloud Functions – For automation (order triggers, WhatsApp notifications)
+• Firebase Storage – Item images
+
+Messaging Service
+• WhatsApp Cloud API (Meta)
+• Used for:
+– New order notification to Admin
+– Payment reminder to Users
+– Order completion updates (conditional)
+
+No custom server or VPS will be used.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+👑 Admin Role – Core Responsibilities
+
+• Manage Items (Add, Edit, Hide, Delete)
+• Manage Users (View, Payment tracking, Confirm & Revert payments)
+• Manage Orders (Edit, Complete, Delete)
+• Manage Subscriptions (Assign items to users with route)
+• Manage Delivery Boys (Add via OTP, Delete with auto logout)
+• Receive automatic WhatsApp alerts for new orders
+
+Admin dashboard is mobile-based with a Left Slide Panel navigation for smooth switching between:
+
+📦 Items
+👥 Users
+📑 Orders
+🔁 Subscription
+🚚 Delivery Boy
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛒 User Role – Core Flow
+
+• Sign Up / Sign In using Phone OTP
+• Browse Items
+• Add to Cart
+• Adjust quantity (based on item rules)
+• Place Order
+• View Order History
+• View Payment History & Balance
+
+Pricing Formula:
+(final_quantity ÷ base_quantity) × base_price
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚚 Delivery Boy Role – Core Flow
+
+• Login using Name + Phone (added by Admin)
+• Manage Subscription Delivery Entries
+• Select Route
+• Select Date
+• Enter delivered quantity
+• Save with confirmation
+
+If deleted by Admin → Auto logout instantly.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+💾 Data Handling
+
+• All data stored in Firebase Cloud Firestore
+• Reinstalling or updating APK does NOT affect database
+• Data is centralized and real-time synced
+• Security rules must be implemented role-wise
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+💰 Cost Structure
+
+Expected Recurring Cost:
+
+• WhatsApp Cloud API (per conversation after free tier)
+
+Firebase will remain free under low usage (small local business).
+No domain, no hosting server, no VPS required.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Development Goal
+
+• Clean UI
+• Minimal clicks
+• Real-time sync
+• Role-based access control
+• Scalable but low maintenance
+• Secure OTP authentication
+• Automated WhatsApp notifications
+
+This architecture ensures:
+
+✔ Near zero maintenance
+✔ No server management
+✔ Cloud-based secure storage
+✔ Easy future scaling
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This document should be used as the base technical understanding
+
+
+
+
+
+
+
+
+
+
+

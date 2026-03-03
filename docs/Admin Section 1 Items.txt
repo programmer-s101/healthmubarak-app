@@ -1,0 +1,162 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👥 HealthMubarak – Admin Section 1: Items MANAGEMENT – Complete User Flow & Functionality
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📌 Top Panel
+
+• Displays Total Number of Items (numeric count)
+• Add New Item Button placed clearly at top
+
+━━━━━━━━━━━━━━━━━━━━
+📋 Item List View
+
+Each listed item displays:
+
+• Serial Number
+• Item Name
+• Hide / Display Button
+• Edit Button
+• Delete Button
+
+━━━━━━━━━━━━━━━━━━━━
+👁 Hide / Display Functionality
+
+When Admin clicks Hide:
+
+• Confirmation popup appears
+• If confirmed →
+– Button changes to Display
+– Item becomes invisible to users
+
+When Admin clicks Display:
+
+• Confirmation popup appears
+• If confirmed →
+– Item becomes visible to users again
+
+This allows temporary control without deleting the item.
+
+━━━━━━━━━━━━━━━━━━━━
+✏ Edit Functionality
+
+• Opens editable form with existing item data
+• Admin can modify any configuration
+• Save updates instantly reflect in user side
+
+━━━━━━━━━━━━━━━━━━━━
+🗑 Delete Functionality
+
+• Confirmation popup required
+• If confirmed →
+– Item permanently removed from system
+– Cannot be recovered
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📢 Item Notification Enhancement
+
+Whenever:
+• A new item is added
+• An existing item is unhidden
+
+A push notification must be sent from the APK to all users informing them that a new item is available.
+
+
+➕ Add New Item – Configuration Flow
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Clicking Add New Item opens configuration page.
+
+Admin must configure the following:
+
+📝 Name
+Example: Moringa
+
+🧾 Description
+Example: For managing weight
+
+🖼 Item Image
+Upload product image
+
+⚖ Unit
+Examples: Kg, L, Piece, Tray
+
+💰 Base Price
+Standard price for base quantity
+Example: ₹400
+
+📏 Base Quantity
+Reference quantity for pricing
+Example: 1 Kg
+
+🔒 isQuantityEditable
+• True → User can adjust quantity
+• False → Fixed quantity only
+
+📉 Minimum Quantity
+Lowest quantity user can purchase
+Example: 0.1
+
+📈 Maximum Quantity
+Highest quantity allowed
+Example: 2
+
+➕ Step Size
+Defines increment/decrement behavior
+Example: 0.1 / 0.5 / 1
+
+After entering all details:
+
+• Admin clicks Save
+• Confirmation popup appears
+• On confirmation → Item added to system
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛒 USER-SIDE CART QUANTITY LOGIC
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Quantity adjustment works only if isQuantityEditable = true.
+
+Users interact using Stepper Buttons (+ / –).
+Manual typing is not allowed.
+
+Step behavior depends on Step Size:
+
+📌 If Step Size = 0.1
+Quantity moves like:
+0.1 → 0.2 → 0.3 → 0.4 → 0.5 … until Maximum
+
+📌 If Step Size = 0.5
+0.5 → 1 → 1.5 → 2 → 2.5 … until Maximum
+
+📌 If Step Size = 1
+1 → 2 → 3 → 4 → 5 … until Maximum
+
+System Rules:
+
+• Cannot go below Minimum Quantity
+• Cannot exceed Maximum Quantity
+• Price recalculates instantly
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💰 Pricing Formula (System-Wide Rule)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Final Price is always calculated as:
+
+(final_quantity ÷ base_quantity) × base_price
+
+This keeps pricing consistent for all items and all quantities.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Admin Flow Summary
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Login
+→ Redirect to Dashboard (Users default)
+→ Navigate to Items
+→ View Total Items
+→ Add / Edit / Hide / Delete Items
+→ Configure Quantity Rules
+→ Changes instantly reflect on User side
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
