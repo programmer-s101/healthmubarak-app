@@ -36,6 +36,7 @@ Sign-in Modal Contains:
 
 Flow:
 1️⃣ User/Admin/Delivery enters mobile number
+2 OTP Verifes
 3️⃣ System checks database for that number
 4️⃣ Role is identified automatically
 5️⃣ Redirect to respective dashboard
