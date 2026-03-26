@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "349220029853",
+    "project_id": "healthmubarak-bc037",
+    "storage_bucket": "healthmubarak-bc037.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:349220029853:android:df1c5df61ba38313a39b74",
+        "android_client_info": {
+          "package_name": "com.example.healthmubarak"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCB-XQ14obSKcjvOF9NcK6Oq7W04UTOh7g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:349220029853:android:8a6419caf344c0d1a39b74",
+        "android_client_info": {
+          "package_name": "com.healthmubarak.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCB-XQ14obSKcjvOF9NcK6Oq7W04UTOh7g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

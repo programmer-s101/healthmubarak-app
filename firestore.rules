@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // --- Helper Functions ---
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Fetch user data for role checking
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && getUserData().role == 'admin';
+    }
+
+    function isDelivery() {
+      return isAuthenticated() && getUserData().role == 'delivery';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if specific fields are being modified
+    function affectedKeys() {
+      return request.resource.data.keys();
+    }
+    
+    function isFieldChanged(field) {
+      return request.resource.data[field] != resource.data[field];
+    }
+
+    // --- Users Collection ---
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin() || isDelivery();
+      
+      allow create: if isAuthenticated(); 
+      
+      allow update: if isAdmin() 
+        || (isDelivery() && !isFieldChanged('role') && !isFieldChanged('phone'))
+        || (isOwner(userId) 
+            && !isFieldChanged('role') 
+            && !isFieldChanged('balance') 
+            && !isFieldChanged('totalAmount') 
+            && !isFieldChanged('amountPaid')
+            && !isFieldChanged('phone')
+           );
+
+      allow delete: if isAdmin();
+    }
+
+    // --- Items Collection ---
+    match /items/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // --- Orders Collection ---
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if isAuthenticated();
+      allow update: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // --- Subscriptions Collection ---
+    match /subscriptions/{subId} {
+      allow read: if isAdmin() || isDelivery() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if isAdmin() || (isAuthenticated() && request.resource.data.userId == request.auth.uid);
+      allow update: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // --- Subscription Entries (Daily logs) ---
+    match /subscription_entries/{entryId} {
+      allow read: if isAdmin() || isDelivery() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      // Only Delivery boys and admin can log entries
+      allow create, update: if isAdmin() || isDelivery();
+      allow delete: if isAdmin();
+    }
+
+    // --- Routes Collection ---
+    match /routes/{routeId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // --- App Config ---
+    match /app_config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    // --- Mail Queue (Disabled for Spark, but keeping structure) ---
+    match /mailQueue/{docId} {
+      allow create: if isAdmin() || isDelivery();
+      allow read, update, delete: if false;
+    }
+  }
+}
