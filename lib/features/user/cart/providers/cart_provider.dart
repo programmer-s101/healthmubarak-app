@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
-import '../../../../core/constants/app_constants.dart';
-import '../../../../core/models/models.dart';
-import '../../../../core/providers/core_providers.dart';
-import '../../../auth/presentation/auth_provider.dart';
+import 'package:healthmubarak/core/constants/app_constants.dart';
+import 'package:healthmubarak/core/models/models.dart';
+import 'package:healthmubarak/core/providers/core_providers.dart';
+import 'package:healthmubarak/features/auth/presentation/auth_provider.dart';
 
 class CartState {
   final Map<String, CartItemModel> items; // itemId -> CartItemModel
@@ -17,10 +17,11 @@ class CartState {
   CartState copyWith({
     Map<String, CartItemModel>? items,
     bool? isLoading,
-  }) => CartState(
-    items: items ?? this.items,
-    isLoading: isLoading ?? this.isLoading,
-  );
+  }) =>
+      CartState(
+        items: items ?? this.items,
+        isLoading: isLoading ?? this.isLoading,
+      );
 
   double get totalPrice {
     return items.values.fold(0.0, (sum, ci) => sum + ci.totalPrice);
@@ -48,8 +49,9 @@ class CartNotifier extends StateNotifier<CartState> {
     } else {
       // Add new
       current[item.id] = CartItemModel(
-        item: item, 
-        quantity: item.isQuantityEditable ? item.minQuantity : item.baseQuantity,
+        item: item,
+        quantity:
+            item.isQuantityEditable ? item.minQuantity : item.baseQuantity,
       );
     }
     state = state.copyWith(items: current);
@@ -65,7 +67,7 @@ class CartNotifier extends StateNotifier<CartState> {
     final current = Map<String, CartItemModel>.from(state.items);
     final ci = current[itemId];
     if (ci == null) return;
-    
+
     if (newQty < ci.item.minQuantity) {
       current.remove(itemId);
     } else if (newQty <= ci.item.maxQuantity) {
@@ -85,7 +87,7 @@ class CartNotifier extends StateNotifier<CartState> {
 
     try {
       final fb = _ref.read(firebaseServiceProvider);
-      
+
       // Determine user
       UserModel? targetUser;
       if (overrideUserId != null) {
@@ -97,15 +99,17 @@ class CartNotifier extends StateNotifier<CartState> {
       if (targetUser == null) throw Exception('User not found');
 
       final orderId = const Uuid().v4();
-      final orderItems = state.items.values.map((ci) => OrderItemModel(
-        itemId: ci.item.id,
-        name: ci.item.name,
-        quantity: ci.quantity,
-        unit: ci.item.unit,
-        basePrice: ci.item.basePrice,
-        baseQuantity: ci.item.baseQuantity,
-        price: ci.totalPrice,
-      )).toList();
+      final orderItems = state.items.values
+          .map((ci) => OrderItemModel(
+                itemId: ci.item.id,
+                name: ci.item.name,
+                quantity: ci.quantity,
+                unit: ci.item.unit,
+                basePrice: ci.item.basePrice,
+                baseQuantity: ci.item.baseQuantity,
+                price: ci.totalPrice,
+              ))
+          .toList();
 
       final order = OrderModel(
         id: orderId,
@@ -118,7 +122,10 @@ class CartNotifier extends StateNotifier<CartState> {
       );
 
       // Write order
-      await fb.db.collection(AppConstants.colOrders).doc(orderId).set(order.toFirestore());
+      await fb.db
+          .collection(AppConstants.colOrders)
+          .doc(orderId)
+          .set(order.toFirestore());
 
       // Update user balance (balance decreases because they owe money)
       await fb.db.collection(AppConstants.colUsers).doc(targetUser.id).update({

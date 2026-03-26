@@ -3,12 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import '../../../../core/router/app_router.dart';
-import '../../../../core/theme/theme.dart';
-import '../../../../core/widgets/app_dialogs.dart';
-import '../../../auth/presentation/auth_provider.dart';
-import '../providers/status_provider.dart';
-import '../../../../core/models/order_model.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/features/auth/presentation/auth_provider.dart';
+import 'package:healthmubarak/features/user/status/providers/status_provider.dart';
 
 class StatusPage extends ConsumerStatefulWidget {
   const StatusPage({super.key});
@@ -17,7 +16,8 @@ class StatusPage extends ConsumerStatefulWidget {
   ConsumerState<StatusPage> createState() => _StatusPageState();
 }
 
-class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProviderStateMixin {
+class _StatusPageState extends ConsumerState<StatusPage>
+    with SingleTickerProviderStateMixin {
   late TabController _tabCtrl;
 
   @override
@@ -62,7 +62,10 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
             decoration: const BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
-              boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10, offset: Offset(0, 4))],
+              boxShadow: [
+                BoxShadow(
+                    color: Colors.black12, blurRadius: 10, offset: Offset(0, 4))
+              ],
             ),
             child: Column(
               children: [
@@ -71,13 +74,16 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
                   backgroundColor: AppColors.primaryContainer,
                   child: Text(
                     user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
-                    style: AppTextStyles.displayMedium.copyWith(color: AppColors.primary),
+                    style: AppTextStyles.displayMedium
+                        .copyWith(color: AppColors.primary),
                   ),
                 ),
                 const SizedBox(height: 16),
                 Text(user.name, style: AppTextStyles.headlineMedium),
                 const SizedBox(height: 4),
-                Text(user.phone, style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary)),
+                Text(user.phone,
+                    style: AppTextStyles.bodyMedium
+                        .copyWith(color: AppColors.textSecondary)),
                 const SizedBox(height: 24),
 
                 // Balance Box
@@ -95,8 +101,11 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
                     children: [
                       Container(
                         padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(color: Colors.white.withOpacity(0.2), shape: BoxShape.circle),
-                        child: const Icon(Icons.account_balance_wallet_rounded, color: Colors.white, size: 28),
+                        decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.2),
+                            shape: BoxShape.circle),
+                        child: const Icon(Icons.account_balance_wallet_rounded,
+                            color: Colors.white, size: 28),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
@@ -104,12 +113,16 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              user.balance < 0 ? 'Amount Due' : 'Available Balance',
-                              style: AppTextStyles.labelMedium.copyWith(color: Colors.white70),
+                              user.balance < 0
+                                  ? 'Amount Due'
+                                  : 'Available Balance',
+                              style: AppTextStyles.labelMedium
+                                  .copyWith(color: Colors.white70),
                             ),
                             Text(
                               '₹${user.balance.abs().toStringAsFixed(0)}',
-                              style: AppTextStyles.displayMedium.copyWith(color: Colors.white),
+                              style: AppTextStyles.displayMedium
+                                  .copyWith(color: Colors.white),
                             ),
                           ],
                         ),
@@ -120,9 +133,11 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.white,
                             foregroundColor: AppColors.primary,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10)),
                           ),
-                          child: const Text('Pay Now', style: TextStyle(fontWeight: FontWeight.bold)),
+                          child: const Text('Pay Now',
+                              style: TextStyle(fontWeight: FontWeight.bold)),
                         ),
                     ],
                   ),
@@ -130,9 +145,9 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
               ],
             ),
           ),
-          
+
           const SizedBox(height: 16),
-          
+
           // ── Tabs ──
           TabBar(
             controller: _tabCtrl,
@@ -145,7 +160,7 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
               Tab(text: 'Payment History'),
             ],
           ),
-          
+
           Expanded(
             child: TabBarView(
               controller: _tabCtrl,
@@ -170,9 +185,12 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.receipt_long_rounded, size: 60, color: AppColors.border),
+                const Icon(Icons.receipt_long_rounded,
+                    size: 60, color: AppColors.border),
                 const SizedBox(height: 16),
-                Text('No orders yet.', style: AppTextStyles.bodyLarge.copyWith(color: AppColors.textSecondary)),
+                Text('No orders yet.',
+                    style: AppTextStyles.bodyLarge
+                        .copyWith(color: AppColors.textSecondary)),
               ],
             ),
           );
@@ -183,7 +201,9 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
           separatorBuilder: (_, __) => const SizedBox(height: 12),
           itemBuilder: (ctx, i) {
             final order = orders[i];
-            final date = order.createdAt != null ? DateFormat('dd MMM, hh:mm a').format(order.createdAt!) : 'Unknown';
+            final date = order.createdAt != null
+                ? DateFormat('dd MMM, hh:mm a').format(order.createdAt!)
+                : 'Unknown';
             return Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -198,24 +218,33 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(date, style: AppTextStyles.titleMedium),
-                      Text('₹${order.totalAmount.toStringAsFixed(0)}', style: AppTextStyles.headlineMedium.copyWith(color: AppColors.primary)),
+                      Text('₹${order.totalAmount.toStringAsFixed(0)}',
+                          style: AppTextStyles.headlineMedium
+                              .copyWith(color: AppColors.primary)),
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Text(order.itemsSummary, style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary)),
+                  Text(order.itemsSummary,
+                      style: AppTextStyles.bodyMedium
+                          .copyWith(color: AppColors.textSecondary)),
                   const SizedBox(height: 12),
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: order.isPending ? AppColors.warning.withOpacity(0.1) : AppColors.success.withOpacity(0.1),
+                          color: order.isPending
+                              ? AppColors.warning.withOpacity(0.1)
+                              : AppColors.success.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           order.status.toUpperCase(),
                           style: AppTextStyles.labelSmall.copyWith(
-                            color: order.isPending ? AppColors.warning : AppColors.success,
+                            color: order.isPending
+                                ? AppColors.warning
+                                : AppColors.success,
                           ),
                         ),
                       ),
@@ -240,7 +269,9 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
         children: [
           const Icon(Icons.history_rounded, size: 60, color: AppColors.border),
           const SizedBox(height: 16),
-          Text('No payments recorded yet.', style: AppTextStyles.bodyLarge.copyWith(color: AppColors.textSecondary)),
+          Text('No payments recorded yet.',
+              style: AppTextStyles.bodyLarge
+                  .copyWith(color: AppColors.textSecondary)),
         ],
       ),
     );
@@ -261,17 +292,23 @@ class _StatusPageState extends ConsumerState<StatusPage> with SingleTickerProvid
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Please pay your due amount to the following Admin details:', style: AppTextStyles.bodyMedium),
+            const Text(
+                'Please pay your due amount to the following Admin details:',
+                style: AppTextStyles.bodyMedium),
             const SizedBox(height: 24),
             _CopyRow(label: 'UPI ID', value: upiId),
             const SizedBox(height: 12),
             _CopyRow(label: 'Phone Number', value: phone),
             const SizedBox(height: 24),
-            Text('Once paid, the Admin will manually update your balance shortly.', style: AppTextStyles.bodySmall.copyWith(color: AppColors.warning)),
+            Text(
+                'Once paid, the Admin will manually update your balance shortly.',
+                style:
+                    AppTextStyles.bodySmall.copyWith(color: AppColors.warning)),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
         ],
       ),
     );
@@ -301,22 +338,27 @@ class _CopyRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(color: AppColors.surfaceVariant, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+          color: AppColors.surfaceVariant,
+          borderRadius: BorderRadius.circular(12)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: AppTextStyles.labelSmall.copyWith(color: AppColors.textSecondary)),
+              Text(label,
+                  style: AppTextStyles.labelSmall
+                      .copyWith(color: AppColors.textSecondary)),
               Text(value, style: AppTextStyles.titleMedium),
             ],
           ),
           IconButton(
-            icon: const Icon(Icons.copy_rounded, color: AppColors.primary, size: 20),
+            icon: const Icon(Icons.copy_rounded,
+                color: AppColors.primary, size: 20),
             onPressed: () {
-               Clipboard.setData(ClipboardData(text: value));
-               showSuccessSnack(context, '$label copied to clipboard');
+              Clipboard.setData(ClipboardData(text: value));
+              showSuccessSnack(context, '$label copied to clipboard');
             },
           ),
         ],

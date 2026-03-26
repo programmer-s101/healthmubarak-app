@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import '../../../../core/router/app_router.dart';
-import '../../../../core/theme/theme.dart';
-import '../../../../core/widgets/app_dialogs.dart';
-import '../../../../core/widgets/app_button.dart';
-import '../../../../core/models/item_model.dart';
-import '../providers/admin_items_provider.dart';
-import '../../presentation/admin_shell.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/core/widgets/app_button.dart';
+import 'package:healthmubarak/core/models/item_model.dart';
+import 'package:healthmubarak/features/admin/items/providers/admin_items_provider.dart';
+import 'package:healthmubarak/features/admin/presentation/admin_shell.dart';
 
 class AdminItemsPage extends ConsumerWidget {
   const AdminItemsPage({super.key});
@@ -21,13 +21,18 @@ class AdminItemsPage extends ConsumerWidget {
       appBar: buildAdminAppBar(context, title: 'Manage Items'),
       body: itemsAsync.when(
         data: (items) => _buildBody(context, ref, items),
-        loading: () => const Center(child: CircularProgressIndicator(color: AppColors.primary)),
-        error: (e, _) => Center(child: Text('Error: $e', style: AppTextStyles.bodyMedium.copyWith(color: AppColors.error))),
+        loading: () => const Center(
+            child: CircularProgressIndicator(color: AppColors.primary)),
+        error: (e, _) => Center(
+            child: Text('Error: $e',
+                style:
+                    AppTextStyles.bodyMedium.copyWith(color: AppColors.error))),
       ),
     );
   }
 
-  Widget _buildBody(BuildContext context, WidgetRef ref, List<ItemModel> items) {
+  Widget _buildBody(
+      BuildContext context, WidgetRef ref, List<ItemModel> items) {
     return Column(
       children: [
         // Top Panel: Total Count & Add Button
@@ -43,8 +48,12 @@ class AdminItemsPage extends ConsumerWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Total Items', style: AppTextStyles.labelMedium.copyWith(color: AppColors.textSecondary)),
-                  Text(items.length.toString(), style: AppTextStyles.headlineLarge.copyWith(color: AppColors.primary)),
+                  Text('Total Items',
+                      style: AppTextStyles.labelMedium
+                          .copyWith(color: AppColors.textSecondary)),
+                  Text(items.length.toString(),
+                      style: AppTextStyles.headlineLarge
+                          .copyWith(color: AppColors.primary)),
                 ],
               ),
               AppButton(
@@ -64,7 +73,8 @@ class AdminItemsPage extends ConsumerWidget {
               ? Center(
                   child: Text(
                     'No items found. Add your first item!',
-                    style: AppTextStyles.bodyLarge.copyWith(color: AppColors.textSecondary),
+                    style: AppTextStyles.bodyLarge
+                        .copyWith(color: AppColors.textSecondary),
                   ),
                 )
               : ListView.separated(
@@ -105,7 +115,9 @@ class _AdminItemCard extends StatelessWidget {
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: item.isVisible ? AppColors.border : AppColors.error.withOpacity(0.3),
+            color: item.isVisible
+                ? AppColors.border
+                : AppColors.error.withOpacity(0.3),
             width: item.isVisible ? 1 : 1.5,
           ),
           boxShadow: [
@@ -131,7 +143,8 @@ class _AdminItemCard extends StatelessWidget {
                   ),
                   child: Text(
                     '#$index',
-                    style: AppTextStyles.labelMedium.copyWith(color: AppColors.textSecondary),
+                    style: AppTextStyles.labelMedium
+                        .copyWith(color: AppColors.textSecondary),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -148,11 +161,18 @@ class _AdminItemCard extends StatelessWidget {
                             imageUrl: item.imageUrl,
                             fit: BoxFit.cover,
                             placeholder: (_, __) => const Center(
-                              child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                              child: SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                      strokeWidth: 2)),
                             ),
-                            errorWidget: (_, __, ___) => const Icon(Icons.image_not_supported_rounded, color: AppColors.textHint),
+                            errorWidget: (_, __, ___) => const Icon(
+                                Icons.image_not_supported_rounded,
+                                color: AppColors.textHint),
                           )
-                        : const Icon(Icons.fastfood_rounded, color: AppColors.textHint, size: 28),
+                        : const Icon(Icons.fastfood_rounded,
+                            color: AppColors.textHint, size: 28),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -167,21 +187,24 @@ class _AdminItemCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               item.name,
-                              style: AppTextStyles.headlineSmall.copyWith(color: AppColors.textPrimary),
+                              style: AppTextStyles.headlineSmall
+                                  .copyWith(color: AppColors.textPrimary),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           if (!item.isVisible)
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
                                 color: AppColors.error.withOpacity(0.1),
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
                                 'HIDDEN',
-                                style: AppTextStyles.labelSmall.copyWith(color: AppColors.error),
+                                style: AppTextStyles.labelSmall
+                                    .copyWith(color: AppColors.error),
                               ),
                             ),
                         ],
@@ -189,12 +212,14 @@ class _AdminItemCard extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         '₹${item.basePrice.toStringAsFixed(0)} / ${item.baseQuantity} ${item.unit}',
-                        style: AppTextStyles.labelMedium.copyWith(color: AppColors.primary),
+                        style: AppTextStyles.labelMedium
+                            .copyWith(color: AppColors.primary),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         item.description,
-                        style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
+                        style: AppTextStyles.bodySmall
+                            .copyWith(color: AppColors.textSecondary),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -212,7 +237,9 @@ class _AdminItemCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 _ActionButton(
-                  icon: item.isVisible ? Icons.visibility_off_rounded : Icons.visibility_rounded,
+                  icon: item.isVisible
+                      ? Icons.visibility_off_rounded
+                      : Icons.visibility_rounded,
                   label: item.isVisible ? 'Hide' : 'Show',
                   color: item.isVisible ? AppColors.warning : AppColors.success,
                   onTap: () => _toggleVisibility(context),
@@ -222,7 +249,8 @@ class _AdminItemCard extends StatelessWidget {
                   icon: Icons.edit_rounded,
                   label: 'Edit',
                   color: AppColors.info,
-                  onTap: () => context.go(AppRoutes.adminEditItem.replaceFirst(':itemId', item.id)),
+                  onTap: () => context.go(
+                      AppRoutes.adminEditItem.replaceFirst(':itemId', item.id)),
                 ),
                 const SizedBox(width: 12),
                 _ActionButton(
@@ -249,7 +277,9 @@ class _AdminItemCard extends StatelessWidget {
       confirmColor: item.isVisible ? AppColors.warning : AppColors.success,
     );
     if (ok) {
-      ref.read(adminItemsProvider.notifier).toggleItemVisibility(item.id, !item.isVisible);
+      ref
+          .read(adminItemsProvider.notifier)
+          .toggleItemVisibility(item.id, !item.isVisible);
     }
   }
 
@@ -257,7 +287,8 @@ class _AdminItemCard extends StatelessWidget {
     final ok = await showConfirmDialog(
       context,
       title: 'Delete Item',
-      message: 'Are you sure you want to permanently delete "${item.name}"? This cannot be undone.',
+      message:
+          'Are you sure you want to permanently delete "${item.name}"? This cannot be undone.',
       isDanger: true,
       confirmLabel: 'Delete Permanently',
     );

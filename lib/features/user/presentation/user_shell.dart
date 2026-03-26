@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/router/app_router.dart';
-import '../../../core/theme/theme.dart';
-import '../../auth/presentation/auth_provider.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
 
 class UserShell extends ConsumerStatefulWidget {
   final Widget child;
@@ -19,9 +18,15 @@ class _UserShellState extends ConsumerState<UserShell> {
   void _onTap(int index) {
     setState(() => _currentIndex = index);
     switch (index) {
-      case 0: context.go(AppRoutes.userItems); break;
-      case 1: context.go(AppRoutes.userCart); break;
-      case 2: context.go(AppRoutes.userStatus); break;
+      case 0:
+        context.go(AppRoutes.userItems);
+        break;
+      case 1:
+        context.go(AppRoutes.userCart);
+        break;
+      case 2:
+        context.go(AppRoutes.userStatus);
+        break;
     }
   }
 
@@ -54,7 +59,8 @@ class _UserShellState extends ConsumerState<UserShell> {
             selectedItemColor: AppColors.primary,
             unselectedItemColor: AppColors.textHint,
             showUnselectedLabels: true,
-            selectedLabelStyle: AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w700),
+            selectedLabelStyle:
+                AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w700),
             unselectedLabelStyle: AppTextStyles.labelSmall,
             type: BottomNavigationBarType.fixed,
             elevation: 0,

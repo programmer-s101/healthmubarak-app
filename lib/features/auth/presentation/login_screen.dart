@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/router/app_router.dart';
-import '../../../core/theme/theme.dart';
-import '../../../core/widgets/app_button.dart';
-import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/app_dialogs.dart';
-import 'auth_provider.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/widgets/app_button.dart';
+import 'package:healthmubarak/core/widgets/app_text_field.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/features/auth/presentation/auth_provider.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -19,18 +19,19 @@ class LoginScreen extends ConsumerStatefulWidget {
 class _LoginScreenState extends ConsumerState<LoginScreen>
     with SingleTickerProviderStateMixin {
   final _phoneCtrl = TextEditingController();
-  final _formKey   = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
   late final AnimationController _aCtrl;
-  late final Animation<Offset>   _slideAnim;
-  late final Animation<double>   _fadeAnim;
+  late final Animation<Offset> _slideAnim;
+  late final Animation<double> _fadeAnim;
 
   @override
   void initState() {
     super.initState();
-    _aCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 600));
+    _aCtrl = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 600));
     _slideAnim = Tween<Offset>(begin: const Offset(0, 0.15), end: Offset.zero)
         .animate(CurvedAnimation(parent: _aCtrl, curve: Curves.easeOutCubic));
-    _fadeAnim  = CurvedAnimation(parent: _aCtrl, curve: Curves.easeIn);
+    _fadeAnim = CurvedAnimation(parent: _aCtrl, curve: Curves.easeIn);
     _aCtrl.forward();
   }
 
@@ -68,9 +69,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
 
   void _redirectByRole(String role) {
     switch (role) {
-      case 'admin':    context.go(AppRoutes.adminUsers);   break;
-      case 'delivery': context.go(AppRoutes.deliverySubs); break;
-      default:         context.go(AppRoutes.userItems);     break;
+      case 'admin':
+        context.go(AppRoutes.adminUsers);
+        break;
+      case 'delivery':
+        context.go(AppRoutes.deliverySubs);
+        break;
+      default:
+        context.go(AppRoutes.userItems);
+        break;
     }
   }
 
@@ -141,7 +148,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       textInputAction: TextInputAction.done,
                       validator: (v) {
-                        if (v == null || v.isEmpty) return 'Enter mobile number';
+                        if (v == null || v.isEmpty)
+                          return 'Enter mobile number';
                         if (v.length < 10) return 'Enter valid 10-digit number';
                         return null;
                       },

@@ -7,14 +7,14 @@ import 'package:image_picker/image_picker.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../../../core/constants/app_constants.dart';
-import '../../../../core/models/item_model.dart';
-import '../../../../core/providers/core_providers.dart';
-import '../../../../core/theme/theme.dart';
-import '../../../../core/widgets/app_button.dart';
-import '../../../../core/widgets/app_text_field.dart';
-import '../../../../core/widgets/app_dialogs.dart';
-import '../providers/admin_items_provider.dart';
+import 'package:healthmubarak/core/constants/app_constants.dart';
+import 'package:healthmubarak/core/models/item_model.dart';
+import 'package:healthmubarak/core/providers/core_providers.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/widgets/app_button.dart';
+import 'package:healthmubarak/core/widgets/app_text_field.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/features/admin/items/providers/admin_items_provider.dart';
 
 class AddEditItemPage extends ConsumerStatefulWidget {
   final String? itemId; // if null -> Add mode
@@ -26,18 +26,18 @@ class AddEditItemPage extends ConsumerStatefulWidget {
 
 class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
   final _formKey = GlobalKey<FormState>();
-  
-  final _nameCtrl        = TextEditingController();
-  final _descCtrl        = TextEditingController();
-  final _basePriceCtrl   = TextEditingController();
-  final _baseQtyCtrl     = TextEditingController(text: '1.0');
-  final _minQtyCtrl      = TextEditingController(text: '0.1');
-  final _maxQtyCtrl      = TextEditingController(text: '10.0');
-  final _stepSizeCtrl    = TextEditingController(text: '0.1');
 
-  String _selectedUnit   = 'Kg';
-  bool _isQtyEditable    = true;
-  bool _isVisible        = true;
+  final _nameCtrl = TextEditingController();
+  final _descCtrl = TextEditingController();
+  final _basePriceCtrl = TextEditingController();
+  final _baseQtyCtrl = TextEditingController(text: '1.0');
+  final _minQtyCtrl = TextEditingController(text: '0.1');
+  final _maxQtyCtrl = TextEditingController(text: '10.0');
+  final _stepSizeCtrl = TextEditingController(text: '0.1');
+
+  String _selectedUnit = 'Kg';
+  bool _isQtyEditable = true;
+  bool _isVisible = true;
 
   File? _selectedImage;
   String? _existingImageUrl;
@@ -58,18 +58,18 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
     final item = await ref.read(adminSingleItemProvider(widget.itemId!).future);
     if (!mounted) return;
     if (item != null) {
-      _nameCtrl.text      = item.name;
-      _descCtrl.text      = item.description;
+      _nameCtrl.text = item.name;
+      _descCtrl.text = item.description;
       _basePriceCtrl.text = item.basePrice.toString();
-      _baseQtyCtrl.text   = item.baseQuantity.toString();
-      _minQtyCtrl.text    = item.minQuantity.toString();
-      _maxQtyCtrl.text    = item.maxQuantity.toString();
-      _stepSizeCtrl.text  = item.stepSize.toString();
-      
+      _baseQtyCtrl.text = item.baseQuantity.toString();
+      _minQtyCtrl.text = item.minQuantity.toString();
+      _maxQtyCtrl.text = item.maxQuantity.toString();
+      _stepSizeCtrl.text = item.stepSize.toString();
+
       setState(() {
-        _selectedUnit    = item.unit;
-        _isQtyEditable   = item.isQuantityEditable;
-        _isVisible       = item.isVisible;
+        _selectedUnit = item.unit;
+        _isQtyEditable = item.isQuantityEditable;
+        _isVisible = item.isVisible;
         _existingImageUrl = item.imageUrl;
       });
     }
@@ -90,7 +90,8 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
 
   Future<void> _pickImage() async {
     final picker = ImagePicker();
-    final file = await picker.pickImage(source: ImageSource.gallery, imageQuality: 70);
+    final file =
+        await picker.pickImage(source: ImageSource.gallery, imageQuality: 70);
     if (file != null) {
       setState(() {
         _selectedImage = File(file.path);
@@ -100,7 +101,7 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
 
   Future<void> _saveItem() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     // Validate image if new item
     if (widget.itemId == null && _selectedImage == null) {
       showErrorSnack(context, 'Please upload an item image');
@@ -137,14 +138,22 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
         maxQuantity: double.parse(_maxQtyCtrl.text),
         stepSize: double.parse(_stepSizeCtrl.text),
         isVisible: _isVisible,
-        createdAt: widget.itemId == null ? DateTime.now() : null, // keep original on edit
+        createdAt: widget.itemId == null
+            ? DateTime.now()
+            : null, // keep original on edit
       );
 
       if (widget.itemId == null) {
-        await fb.db.collection(AppConstants.colItems).doc(id).set(item.toFirestore());
+        await fb.db
+            .collection(AppConstants.colItems)
+            .doc(id)
+            .set(item.toFirestore());
         // NOTE: FCM notification triggered by Cloud Function on new item creation.
       } else {
-        await fb.db.collection(AppConstants.colItems).doc(id).update(item.toFirestore());
+        await fb.db
+            .collection(AppConstants.colItems)
+            .doc(id)
+            .update(item.toFirestore());
       }
 
       if (!mounted) return;
@@ -193,7 +202,8 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                         borderRadius: BorderRadius.circular(18),
                         child: _selectedImage != null
                             ? Image.file(_selectedImage!, fit: BoxFit.cover)
-                            : _existingImageUrl != null && _existingImageUrl!.isNotEmpty
+                            : _existingImageUrl != null &&
+                                    _existingImageUrl!.isNotEmpty
                                 ? CachedNetworkImage(
                                     imageUrl: _existingImageUrl!,
                                     fit: BoxFit.cover,
@@ -201,9 +211,13 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                                 : const Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Icon(Icons.add_photo_alternate_rounded, size: 36, color: AppColors.textHint),
+                                      Icon(Icons.add_photo_alternate_rounded,
+                                          size: 36, color: AppColors.textHint),
                                       SizedBox(height: 8),
-                                      Text('Add Image', style: TextStyle(color: AppColors.textHint, fontSize: 12)),
+                                      Text('Add Image',
+                                          style: TextStyle(
+                                              color: AppColors.textHint,
+                                              fontSize: 12)),
                                     ],
                                   ),
                       ),
@@ -213,9 +227,9 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                 const SizedBox(height: 32),
 
                 // ── Basic Info ──
-                Text('Basic Details', style: AppTextStyles.headlineSmall),
+                const Text('Basic Details', style: AppTextStyles.headlineSmall),
                 const SizedBox(height: 16),
-                
+
                 AppTextField(
                   controller: _nameCtrl,
                   label: 'Item Name',
@@ -223,7 +237,7 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                   validator: (v) => v!.isEmpty ? 'Required' : null,
                 ),
                 const SizedBox(height: 16),
-                
+
                 AppTextField(
                   controller: _descCtrl,
                   label: 'Description',
@@ -234,7 +248,8 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                 const SizedBox(height: 32),
 
                 // ── Pricing & Unit ──
-                Text('Pricing & Unit Settings', style: AppTextStyles.headlineSmall),
+                const Text('Pricing & Unit Settings',
+                    style: AppTextStyles.headlineSmall),
                 const SizedBox(height: 16),
 
                 Row(
@@ -244,52 +259,67 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                         controller: _basePriceCtrl,
                         label: 'Base Price (₹)',
                         hint: '400',
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
+                        keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(
+                              RegExp(r'^\d+\.?\d{0,2}'))
+                        ],
                         validator: (v) => v!.isEmpty ? 'Required' : null,
                       ),
                     ),
                     const SizedBox(width: 16),
                     Expanded(
                       child: DropdownButtonFormField<String>(
-                        value: _selectedUnit,
+                        initialValue: _selectedUnit,
                         decoration: InputDecoration(
                           labelText: 'Measurement Unit',
                           filled: true,
                           fillColor: AppColors.surfaceVariant,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: AppColors.border),
+                            borderSide:
+                                const BorderSide(color: AppColors.border),
                           ),
                         ),
-                        items: _units.map((u) => DropdownMenuItem(value: u, child: Text(u))).toList(),
+                        items: _units
+                            .map((u) =>
+                                DropdownMenuItem(value: u, child: Text(u)))
+                            .toList(),
                         onChanged: (v) => setState(() => _selectedUnit = v!),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 16),
-                
+
                 AppTextField(
                   controller: _baseQtyCtrl,
                   label: 'Base Quantity',
                   hint: '1.0',
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))
+                  ],
                   validator: (v) => v!.isEmpty ? 'Required' : null,
                 ),
                 const SizedBox(height: 12),
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(color: AppColors.primaryContainer, borderRadius: BorderRadius.circular(12)),
+                  decoration: BoxDecoration(
+                      color: AppColors.primaryContainer,
+                      borderRadius: BorderRadius.circular(12)),
                   child: Row(
                     children: [
-                      const Icon(Icons.info_outline_rounded, color: AppColors.primary, size: 20),
+                      const Icon(Icons.info_outline_rounded,
+                          color: AppColors.primary, size: 20),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           'Pricing logic: (Qty / Base Qty) × Base Price. This keeps pricing dynamic based on user selection.',
-                          style: AppTextStyles.bodySmall.copyWith(color: AppColors.primaryDark),
+                          style: AppTextStyles.bodySmall
+                              .copyWith(color: AppColors.primaryDark),
                         ),
                       ),
                     ],
@@ -301,17 +331,19 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('User Quantity Adjustment', style: AppTextStyles.headlineSmall),
+                    const Text('User Quantity Adjustment',
+                        style: AppTextStyles.headlineSmall),
                     Switch(
                       value: _isQtyEditable,
-                      activeColor: AppColors.primary,
+                      activeThumbColor: AppColors.primary,
                       onChanged: (v) => setState(() => _isQtyEditable = v),
                     ),
                   ],
                 ),
                 Text(
                   'If OFF, users can only purchase exactly the base quantity.',
-                  style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
+                  style: AppTextStyles.bodySmall
+                      .copyWith(color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: 16),
 
@@ -322,8 +354,12 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                         child: AppTextField(
                           controller: _minQtyCtrl,
                           label: 'Min Qty',
-                          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
+                          keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true),
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(
+                                RegExp(r'^\d+\.?\d{0,2}'))
+                          ],
                           validator: (v) => v!.isEmpty ? 'Required' : null,
                         ),
                       ),
@@ -332,8 +368,12 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                         child: AppTextField(
                           controller: _maxQtyCtrl,
                           label: 'Max Qty',
-                          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
+                          keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true),
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(
+                                RegExp(r'^\d+\.?\d{0,2}'))
+                          ],
                           validator: (v) => v!.isEmpty ? 'Required' : null,
                         ),
                       ),
@@ -343,8 +383,12 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                           controller: _stepSizeCtrl,
                           label: 'Step Size',
                           hint: '0.1 or 1',
-                          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
+                          keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true),
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(
+                                RegExp(r'^\d+\.?\d{0,2}'))
+                          ],
                           validator: (v) => v!.isEmpty ? 'Required' : null,
                         ),
                       ),
@@ -353,7 +397,8 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                   const SizedBox(height: 12),
                   Text(
                     'Step size controls the + / - stepper buttons (e.g. 0.1, 0.5, 1.0)',
-                    style: AppTextStyles.bodySmall.copyWith(color: AppColors.textHint),
+                    style: AppTextStyles.bodySmall
+                        .copyWith(color: AppColors.textHint),
                   ),
                   const SizedBox(height: 32),
                 ],
@@ -362,10 +407,11 @@ class _AddEditItemPageState extends ConsumerState<AddEditItemPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Visible to Users', style: AppTextStyles.headlineSmall),
+                    const Text('Visible to Users',
+                        style: AppTextStyles.headlineSmall),
                     Switch(
                       value: _isVisible,
-                      activeColor: AppColors.primary,
+                      activeThumbColor: AppColors.primary,
                       onChanged: (v) => setState(() => _isVisible = v),
                     ),
                   ],

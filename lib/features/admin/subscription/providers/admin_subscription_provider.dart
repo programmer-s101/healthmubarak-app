@@ -1,28 +1,28 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/constants/app_constants.dart';
-import '../../../../core/models/subscription_model.dart';
-import '../../../../core/models/delivery_boy_model.dart';
-import '../../../../core/providers/core_providers.dart';
+import 'package:healthmubarak/core/constants/app_constants.dart';
+import 'package:healthmubarak/core/models/subscription_model.dart';
+import 'package:healthmubarak/core/models/delivery_boy_model.dart';
+import 'package:healthmubarak/core/providers/core_providers.dart';
 
 // Stream of all active subscriptions
-final adminSubscriptionsProvider = StreamProvider.autoDispose<List<SubscriptionModel>>((ref) {
+final adminSubscriptionsProvider =
+    StreamProvider.autoDispose<List<SubscriptionModel>>((ref) {
   final db = ref.watch(firebaseServiceProvider).db;
   return db
       .collection(AppConstants.colSubscriptions)
       .where('isActive', isEqualTo: true)
       .orderBy('startingDate', descending: true)
       .snapshots()
-      .map((snap) => snap.docs.map((doc) => SubscriptionModel.fromFirestore(doc)).toList());
+      .map((snap) => snap.docs
+          .map((doc) => SubscriptionModel.fromFirestore(doc))
+          .toList());
 });
 
 // Stream of all Routes
 final adminRoutesProvider = StreamProvider.autoDispose<List<RouteModel>>((ref) {
   final db = ref.watch(firebaseServiceProvider).db;
-  return db
-      .collection(AppConstants.colRoutes)
-      .orderBy('name')
-      .snapshots()
-      .map((snap) => snap.docs.map((doc) => RouteModel.fromFirestore(doc)).toList());
+  return db.collection(AppConstants.colRoutes).orderBy('name').snapshots().map(
+      (snap) => snap.docs.map((doc) => RouteModel.fromFirestore(doc)).toList());
 });
 
 class AdminSubscriptionNotifier extends StateNotifier<AsyncValue<void>> {
@@ -77,6 +77,7 @@ class AdminSubscriptionNotifier extends StateNotifier<AsyncValue<void>> {
   }
 }
 
-final adminSubscriptionNotifierProvider = StateNotifierProvider<AdminSubscriptionNotifier, AsyncValue<void>>((ref) {
+final adminSubscriptionNotifierProvider =
+    StateNotifierProvider<AdminSubscriptionNotifier, AsyncValue<void>>((ref) {
   return AdminSubscriptionNotifier(ref);
 });

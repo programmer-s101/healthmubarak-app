@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../core/constants/app_constants.dart';
-import '../../../core/router/app_router.dart';
-import '../../../core/theme/theme.dart';
+import 'package:healthmubarak/core/constants/app_constants.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -26,11 +26,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     );
-    _fade  = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: _ctrl, curve: const Interval(0, 0.6, curve: Curves.easeOut)),
+    _fade = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(
+          parent: _ctrl, curve: const Interval(0, 0.6, curve: Curves.easeOut)),
     );
     _scale = Tween<double>(begin: 0.75, end: 1).animate(
-      CurvedAnimation(parent: _ctrl, curve: const Interval(0, 0.6, curve: Curves.elasticOut)),
+      CurvedAnimation(
+          parent: _ctrl,
+          curve: const Interval(0, 0.6, curve: Curves.elasticOut)),
     );
     _ctrl.forward();
     _redirectAfterDelay();
@@ -39,9 +42,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   Future<void> _redirectAfterDelay() async {
     await Future.delayed(const Duration(milliseconds: 2000));
     if (!mounted) return;
-    final prefs  = await SharedPreferences.getInstance();
+    final prefs = await SharedPreferences.getInstance();
     final userId = prefs.getString(AppConstants.prefUserId);
-    final role   = prefs.getString(AppConstants.prefRole);
+    final role = prefs.getString(AppConstants.prefRole);
     if (userId != null && role != null) {
       switch (role) {
         case AppConstants.roleAdmin:

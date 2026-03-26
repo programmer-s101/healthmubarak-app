@@ -1,4 +1,4 @@
-import 'item_model.dart';
+import 'package:healthmubarak/core/models/item_model.dart';
 
 class CartItemModel {
   final ItemModel item;
@@ -12,12 +12,14 @@ class CartItemModel {
   double get totalPrice => item.priceForQuantity(quantity);
 
   String get displayQty {
-    final q = quantity % 1 == 0 ? quantity.toInt().toString() : quantity.toStringAsFixed(1);
+    final q = quantity % 1 == 0
+        ? quantity.toInt().toString()
+        : quantity.toStringAsFixed(1);
     return '$q ${item.unit}';
   }
 
   CartItemModel copyWith({double? quantity}) => CartItemModel(
-    item: item,
-    quantity: quantity ?? this.quantity,
-  );
+        item: item,
+        quantity: quantity ?? this.quantity,
+      );
 }

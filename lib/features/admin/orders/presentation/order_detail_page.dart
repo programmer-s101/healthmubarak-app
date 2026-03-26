@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import '../../../../core/theme/theme.dart';
-import '../../../../core/widgets/app_button.dart';
-import '../../../../core/widgets/app_dialogs.dart';
-import '../../../../core/models/order_model.dart';
-import '../providers/admin_orders_provider.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/widgets/app_button.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/core/models/order_model.dart';
+import 'package:healthmubarak/features/admin/orders/providers/admin_orders_provider.dart';
 
 class OrderDetailPage extends ConsumerWidget {
   final String orderId;
@@ -27,7 +27,8 @@ class OrderDetailPage extends ConsumerWidget {
       ),
       body: orderAsync.when(
         data: (order) {
-          if (order == null) return const Center(child: Text('Order not found'));
+          if (order == null)
+            return const Center(child: Text('Order not found'));
           return _buildBody(context, ref, order);
         },
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -52,11 +53,15 @@ class OrderDetailPage extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: isPending ? AppColors.warning.withOpacity(0.1) : AppColors.success.withOpacity(0.1),
+                  color: isPending
+                      ? AppColors.warning.withOpacity(0.1)
+                      : AppColors.success.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: isPending ? AppColors.warning : AppColors.success),
+                  border: Border.all(
+                      color: isPending ? AppColors.warning : AppColors.success),
                 ),
                 child: Text(
                   order.status.toUpperCase(),
@@ -66,13 +71,15 @@ class OrderDetailPage extends ConsumerWidget {
                   ),
                 ),
               ),
-              Text(date, style: AppTextStyles.labelMedium.copyWith(color: AppColors.textHint)),
+              Text(date,
+                  style: AppTextStyles.labelMedium
+                      .copyWith(color: AppColors.textHint)),
             ],
           ),
           const SizedBox(height: 24),
 
           // ── Customer Details ──
-          Text('Customer Details', style: AppTextStyles.headlineSmall),
+          const Text('Customer Details', style: AppTextStyles.headlineSmall),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(16),
@@ -85,7 +92,8 @@ class OrderDetailPage extends ConsumerWidget {
               children: [
                 CircleAvatar(
                   backgroundColor: AppColors.primaryLight.withOpacity(0.2),
-                  child: const Icon(Icons.person_rounded, color: AppColors.primaryLight),
+                  child: const Icon(Icons.person_rounded,
+                      color: AppColors.primaryLight),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -94,13 +102,17 @@ class OrderDetailPage extends ConsumerWidget {
                     children: [
                       Text(order.userName, style: AppTextStyles.headlineMedium),
                       const SizedBox(height: 4),
-                      Text(order.userPhone, style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary)),
+                      Text(order.userPhone,
+                          style: AppTextStyles.bodyMedium
+                              .copyWith(color: AppColors.textSecondary)),
                     ],
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.call_rounded, color: AppColors.primary),
-                  onPressed: () => showSuccessSnack(context, 'Dialing ${order.userPhone}...'),
+                  icon:
+                      const Icon(Icons.call_rounded, color: AppColors.primary),
+                  onPressed: () => showSuccessSnack(
+                      context, 'Dialing ${order.userPhone}...'),
                 ),
               ],
             ),
@@ -108,7 +120,7 @@ class OrderDetailPage extends ConsumerWidget {
           const SizedBox(height: 32),
 
           // ── Order Items ──
-          Text('Items Ordered', style: AppTextStyles.headlineSmall),
+          const Text('Items Ordered', style: AppTextStyles.headlineSmall),
           const SizedBox(height: 12),
           Container(
             decoration: BoxDecoration(
@@ -133,7 +145,8 @@ class OrderDetailPage extends ConsumerWidget {
                           color: AppColors.surfaceVariant,
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.fastfood_rounded, color: AppColors.textHint, size: 20),
+                        child: const Icon(Icons.fastfood_rounded,
+                            color: AppColors.textHint, size: 20),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
@@ -144,14 +157,16 @@ class OrderDetailPage extends ConsumerWidget {
                             const SizedBox(height: 2),
                             Text(
                               'Qty: ${item.displayQty}',
-                              style: AppTextStyles.labelMedium.copyWith(color: AppColors.textSecondary),
+                              style: AppTextStyles.labelMedium
+                                  .copyWith(color: AppColors.textSecondary),
                             ),
                           ],
                         ),
                       ),
                       Text(
                         '₹${item.price.toStringAsFixed(0)}',
-                        style: AppTextStyles.titleMedium.copyWith(color: AppColors.textPrimary),
+                        style: AppTextStyles.titleMedium
+                            .copyWith(color: AppColors.textPrimary),
                       ),
                     ],
                   ),
@@ -173,13 +188,16 @@ class OrderDetailPage extends ConsumerWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.speaker_notes_rounded, color: AppColors.warning),
+                  const Icon(Icons.speaker_notes_rounded,
+                      color: AppColors.warning),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Customer Note', style: AppTextStyles.labelLarge.copyWith(color: AppColors.warning)),
+                        Text('Customer Note',
+                            style: AppTextStyles.labelLarge
+                                .copyWith(color: AppColors.warning)),
                         const SizedBox(height: 4),
                         Text(order.notes!, style: AppTextStyles.bodyMedium),
                       ],
@@ -195,10 +213,11 @@ class OrderDetailPage extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Total Amount', style: AppTextStyles.headlineMedium),
+              const Text('Total Amount', style: AppTextStyles.headlineMedium),
               Text(
                 '₹${order.totalAmount.toStringAsFixed(0)}',
-                style: AppTextStyles.displaySmall.copyWith(color: AppColors.primary),
+                style: AppTextStyles.displaySmall
+                    .copyWith(color: AppColors.primary),
               ),
             ],
           ),
@@ -225,15 +244,19 @@ class OrderDetailPage extends ConsumerWidget {
     );
   }
 
-  Future<void> _completeOrder(BuildContext context, WidgetRef ref, OrderModel order) async {
+  Future<void> _completeOrder(
+      BuildContext context, WidgetRef ref, OrderModel order) async {
     final ok = await showConfirmDialog(
       context,
       title: 'Complete Order',
-      message: 'Are you sure you want to mark this order as completed? This will finalize the bill.',
+      message:
+          'Are you sure you want to mark this order as completed? This will finalize the bill.',
       confirmLabel: 'Yes, Complete',
     );
     if (ok) {
-      ref.read(adminOrdersProvider.notifier).updateOrderStatus(order.id, 'completed');
+      ref
+          .read(adminOrdersProvider.notifier)
+          .updateOrderStatus(order.id, 'completed');
       if (context.mounted) {
         showSuccessSnack(context, 'Order marked as completed.');
         context.pop();
@@ -241,7 +264,8 @@ class OrderDetailPage extends ConsumerWidget {
     }
   }
 
-  Future<void> _rejectOrder(BuildContext context, WidgetRef ref, OrderModel order) async {
+  Future<void> _rejectOrder(
+      BuildContext context, WidgetRef ref, OrderModel order) async {
     final ok = await showConfirmDialog(
       context,
       title: 'Reject Order',

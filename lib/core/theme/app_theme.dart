@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'app_colors.dart';
-import 'app_text_styles.dart';
+import 'package:healthmubarak/core/theme/app_colors.dart';
+import 'package:healthmubarak/core/theme/app_text_styles.dart';
 
 class AppTheme {
   AppTheme._();
@@ -9,21 +9,19 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       fontFamily: 'Inter',
-      colorScheme: ColorScheme.light(
+      colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
         primaryContainer: AppColors.primaryContainer,
         secondary: AppColors.secondary,
         secondaryContainer: AppColors.secondaryContainer,
         surface: AppColors.surface,
-        background: AppColors.background,
         error: AppColors.error,
         onPrimary: AppColors.textOnPrimary,
         onSecondary: AppColors.textOnPrimary,
         onSurface: AppColors.textPrimary,
-        onBackground: AppColors.textPrimary,
         onError: AppColors.textOnPrimary,
         outline: AppColors.border,
-        surfaceVariant: AppColors.surfaceVariant,
+        surfaceContainerHighest: AppColors.surfaceVariant,
       ),
       scaffoldBackgroundColor: AppColors.background,
 
@@ -81,7 +79,8 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surfaceVariant,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.border),
@@ -103,7 +102,8 @@ class AppTheme {
           borderSide: const BorderSide(color: AppColors.error, width: 1.8),
         ),
         hintStyle: AppTextStyles.bodyMedium.copyWith(color: AppColors.textHint),
-        labelStyle: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+        labelStyle:
+            AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
         errorStyle: AppTextStyles.bodySmall.copyWith(color: AppColors.error),
       ),
 
@@ -153,7 +153,8 @@ class AppTheme {
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.primaryContainer,
         selectedColor: AppColors.primary,
-        labelStyle: AppTextStyles.labelMedium.copyWith(color: AppColors.primary),
+        labelStyle:
+            AppTextStyles.labelMedium.copyWith(color: AppColors.primary),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
@@ -175,13 +176,13 @@ class AppTheme {
 
       // ── Switch ─────────────────────────────────────────
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith(
-          (states) => states.contains(MaterialState.selected)
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
               ? AppColors.primary
               : AppColors.textHint,
         ),
-        trackColor: MaterialStateProperty.resolveWith(
-          (states) => states.contains(MaterialState.selected)
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
               ? AppColors.primaryContainer
               : AppColors.border,
         ),
@@ -194,7 +195,7 @@ class AppTheme {
       ),
 
       // ── Tab ────────────────────────────────────────────
-      tabBarTheme: TabBarThemeData(
+      tabBarTheme: const TabBarThemeData(
         labelStyle: AppTextStyles.labelLarge,
         unselectedLabelStyle: AppTextStyles.labelLarge,
         labelColor: AppColors.primary,

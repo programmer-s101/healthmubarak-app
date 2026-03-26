@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/router/app_router.dart';
-import '../../../../core/theme/theme.dart';
-import '../../../../core/widgets/app_button.dart';
-import '../../../../core/widgets/app_dialogs.dart';
-import '../../../../core/models/user_model.dart';
-import '../providers/admin_users_provider.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/core/models/user_model.dart';
+import 'package:healthmubarak/features/admin/users/providers/admin_users_provider.dart';
 
 class UserProfilePage extends ConsumerStatefulWidget {
   final String userId;
@@ -16,7 +15,8 @@ class UserProfilePage extends ConsumerStatefulWidget {
   ConsumerState<UserProfilePage> createState() => _UserProfilePageState();
 }
 
-class _UserProfilePageState extends ConsumerState<UserProfilePage> with SingleTickerProviderStateMixin {
+class _UserProfilePageState extends ConsumerState<UserProfilePage>
+    with SingleTickerProviderStateMixin {
   late TabController _tabCtrl;
 
   @override
@@ -83,7 +83,8 @@ class _UserProfilePageState extends ConsumerState<UserProfilePage> with SingleTi
             backgroundColor: AppColors.primaryContainer,
             child: Text(
               user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
-              style: AppTextStyles.displaySmall.copyWith(color: AppColors.primary),
+              style:
+                  AppTextStyles.displaySmall.copyWith(color: AppColors.primary),
             ),
           ),
           const SizedBox(width: 16),
@@ -93,20 +94,27 @@ class _UserProfilePageState extends ConsumerState<UserProfilePage> with SingleTi
               children: [
                 Text(user.name, style: AppTextStyles.headlineMedium),
                 const SizedBox(height: 4),
-                Text(user.phone, style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary)),
+                Text(user.phone,
+                    style: AppTextStyles.bodyMedium
+                        .copyWith(color: AppColors.textSecondary)),
                 const SizedBox(height: 8),
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: user.isActive ? AppColors.success.withOpacity(0.1) : AppColors.error.withOpacity(0.1),
+                        color: user.isActive
+                            ? AppColors.success.withOpacity(0.1)
+                            : AppColors.error.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
                         user.isActive ? 'ACTIVE' : 'INACTIVE',
                         style: AppTextStyles.labelSmall.copyWith(
-                          color: user.isActive ? AppColors.success : AppColors.error,
+                          color: user.isActive
+                              ? AppColors.success
+                              : AppColors.error,
                         ),
                       ),
                     ),
@@ -114,7 +122,9 @@ class _UserProfilePageState extends ConsumerState<UserProfilePage> with SingleTi
                     Text(
                       'Bal: ₹${user.balance.toStringAsFixed(0)}',
                       style: AppTextStyles.labelLarge.copyWith(
-                        color: user.balance < 0 ? AppColors.error : AppColors.success,
+                        color: user.balance < 0
+                            ? AppColors.error
+                            : AppColors.success,
                       ),
                     ),
                   ],
@@ -138,7 +148,8 @@ class _UserProfilePageState extends ConsumerState<UserProfilePage> with SingleTi
             _ActionChip(
               icon: Icons.add_shopping_cart_rounded,
               label: 'Create Order',
-              onTap: () => context.go(AppRoutes.adminCreateOrder.replaceFirst(':userId', user.id)),
+              onTap: () => context.go(
+                  AppRoutes.adminCreateOrder.replaceFirst(':userId', user.id)),
             ),
             const SizedBox(width: 8),
             _ActionChip(
@@ -154,7 +165,9 @@ class _UserProfilePageState extends ConsumerState<UserProfilePage> with SingleTi
             ),
             const SizedBox(width: 8),
             _ActionChip(
-              icon: user.isActive ? Icons.block_rounded : Icons.check_circle_rounded,
+              icon: user.isActive
+                  ? Icons.block_rounded
+                  : Icons.check_circle_rounded,
               label: user.isActive ? 'Deactivate' : 'Activate',
               color: user.isActive ? AppColors.warning : AppColors.success,
               onTap: () => _toggleStatus(user),
@@ -184,13 +197,14 @@ class _UserProfilePageState extends ConsumerState<UserProfilePage> with SingleTi
 
   Widget _buildOrderHistory(UserModel user) {
     // Placeholder - will implement full order/subscription streams later.
-    return Center(
+    return const Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.receipt_long_rounded, size: 48, color: AppColors.border),
-          const SizedBox(height: 16),
-          Text('Order history will appear here', style: AppTextStyles.bodyLarge),
+          Icon(Icons.receipt_long_rounded, size: 48, color: AppColors.border),
+          SizedBox(height: 16),
+          Text('Order history will appear here',
+              style: AppTextStyles.bodyLarge),
         ],
       ),
     );
@@ -198,13 +212,15 @@ class _UserProfilePageState extends ConsumerState<UserProfilePage> with SingleTi
 
   Widget _buildPaymentHistory(UserModel user) {
     // Placeholder - will implement payment streams later.
-    return Center(
+    return const Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.account_balance_wallet_rounded, size: 48, color: AppColors.border),
-          const SizedBox(height: 16),
-          Text('Payment history will appear here', style: AppTextStyles.bodyLarge),
+          Icon(Icons.account_balance_wallet_rounded,
+              size: 48, color: AppColors.border),
+          SizedBox(height: 16),
+          Text('Payment history will appear here',
+              style: AppTextStyles.bodyLarge),
         ],
       ),
     );
@@ -226,8 +242,12 @@ class _UserProfilePageState extends ConsumerState<UserProfilePage> with SingleTi
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          ElevatedButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Save')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          ElevatedButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save')),
         ],
       ),
     );
@@ -259,7 +279,9 @@ class _UserProfilePageState extends ConsumerState<UserProfilePage> with SingleTi
       message: 'Are you sure you want to $act ${user.name}?',
     );
     if (ok) {
-      ref.read(adminUsersProvider.notifier).toggleUserStatus(user.id, !user.isActive);
+      ref
+          .read(adminUsersProvider.notifier)
+          .toggleUserStatus(user.id, !user.isActive);
     }
   }
 }
@@ -294,7 +316,8 @@ class _ActionChip extends StatelessWidget {
           children: [
             Icon(icon, size: 16, color: color),
             const SizedBox(width: 6),
-            Text(label, style: AppTextStyles.labelMedium.copyWith(color: color)),
+            Text(label,
+                style: AppTextStyles.labelMedium.copyWith(color: color)),
           ],
         ),
       ),

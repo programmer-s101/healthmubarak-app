@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import '../../../../core/theme/theme.dart';
-import '../../../../core/widgets/app_button.dart';
-import '../../../../core/widgets/app_dialogs.dart';
-import '../../../../core/widgets/app_text_field.dart';
-import '../providers/admin_delivery_boy_provider.dart';
-import '../../presentation/admin_shell.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/widgets/app_button.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/core/widgets/app_text_field.dart';
+import 'package:healthmubarak/features/admin/delivery_boy/providers/admin_delivery_boy_provider.dart';
+import 'package:healthmubarak/features/admin/presentation/admin_shell.dart';
 
 class AdminDeliveryBoyPage extends ConsumerWidget {
   const AdminDeliveryBoyPage({super.key});
@@ -32,15 +32,17 @@ class AdminDeliveryBoyPage extends ConsumerWidget {
             child: boysAsync.when(
               data: (boys) {
                 if (boys.isEmpty) {
-                  return const Center(child: Text('No delivery boys added yet.'));
+                  return const Center(
+                      child: Text('No delivery boys added yet.'));
                 }
                 return ListView.separated(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   itemCount: boys.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 12),
                   itemBuilder: (ctx, i) {
                     final boy = boys[i];
-                    final date = boy.createdAt != null 
+                    final date = boy.createdAt != null
                         ? DateFormat('dd MMM yyyy').format(boy.createdAt!)
                         : 'Unknown';
                     // Has active session?
@@ -55,10 +57,11 @@ class AdminDeliveryBoyPage extends ConsumerWidget {
                       ),
                       child: Row(
                         children: [
-                          CircleAvatar(
+                          const CircleAvatar(
                             radius: 28,
                             backgroundColor: AppColors.primaryContainer,
-                            child: const Icon(Icons.delivery_dining_rounded, color: AppColors.primary),
+                            child: Icon(Icons.delivery_dining_rounded,
+                                color: AppColors.primary),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
@@ -67,43 +70,60 @@ class AdminDeliveryBoyPage extends ConsumerWidget {
                               children: [
                                 Row(
                                   children: [
-                                    Text(boy.name, style: AppTextStyles.headlineSmall),
+                                    Text(boy.name,
+                                        style: AppTextStyles.headlineSmall),
                                     const SizedBox(width: 8),
                                     if (isOnline)
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 6, vertical: 2),
                                         decoration: BoxDecoration(
-                                          color: AppColors.success.withOpacity(0.1),
-                                          borderRadius: BorderRadius.circular(4),
+                                          color: AppColors.success
+                                              .withOpacity(0.1),
+                                          borderRadius:
+                                              BorderRadius.circular(4),
                                         ),
-                                        child: Text('ONLINE', style: AppTextStyles.labelSmall.copyWith(color: AppColors.success)),
+                                        child: Text('ONLINE',
+                                            style: AppTextStyles.labelSmall
+                                                .copyWith(
+                                                    color: AppColors.success)),
                                       ),
                                   ],
                                 ),
                                 const SizedBox(height: 4),
                                 Row(
                                   children: [
-                                    const Icon(Icons.phone_iphone_rounded, size: 14, color: AppColors.textSecondary),
+                                    const Icon(Icons.phone_iphone_rounded,
+                                        size: 14,
+                                        color: AppColors.textSecondary),
                                     const SizedBox(width: 4),
-                                    Text(boy.phone, style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary)),
+                                    Text(boy.phone,
+                                        style: AppTextStyles.bodySmall.copyWith(
+                                            color: AppColors.textSecondary)),
                                   ],
                                 ),
                                 const SizedBox(height: 4),
-                                Text('Added: $date', style: AppTextStyles.labelSmall.copyWith(color: AppColors.textHint)),
+                                Text('Added: $date',
+                                    style: AppTextStyles.labelSmall
+                                        .copyWith(color: AppColors.textHint)),
                               ],
                             ),
                           ),
                           Column(
                             children: [
                               IconButton(
-                                icon: const Icon(Icons.phonelink_erase_rounded, color: AppColors.warning),
+                                icon: const Icon(Icons.phonelink_erase_rounded,
+                                    color: AppColors.warning),
                                 tooltip: 'Force Logout Device',
-                                onPressed: () => _forceLogout(context, ref, boy.id, boy.name),
+                                onPressed: () => _forceLogout(
+                                    context, ref, boy.id, boy.name),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.delete_rounded, color: AppColors.error),
+                                icon: const Icon(Icons.delete_rounded,
+                                    color: AppColors.error),
                                 tooltip: 'Delete Delivery Boy',
-                                onPressed: () => _deleteBoy(context, ref, boy.id, boy.name),
+                                onPressed: () =>
+                                    _deleteBoy(context, ref, boy.id, boy.name),
                               ),
                             ],
                           ),
@@ -160,7 +180,9 @@ class AdminDeliveryBoyPage extends ConsumerWidget {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
           ElevatedButton(
             onPressed: () {
               if (key.currentState!.validate()) {
@@ -175,14 +197,15 @@ class AdminDeliveryBoyPage extends ConsumerWidget {
 
     if (ok == true && context.mounted) {
       await ref.read(adminDeliveryBoyNotifierProvider.notifier).addDeliveryBoy(
-        name: nameCtrl.text,
-        phone: phoneCtrl.text,
-      );
+            name: nameCtrl.text,
+            phone: phoneCtrl.text,
+          );
       if (context.mounted) showSuccessSnack(context, 'Delivery boy created!');
     }
   }
 
-  Future<void> _forceLogout(BuildContext context, WidgetRef ref, String id, String name) async {
+  Future<void> _forceLogout(
+      BuildContext context, WidgetRef ref, String id, String name) async {
     final ok = await showConfirmDialog(
       context,
       title: 'Force Logout',
@@ -195,11 +218,13 @@ class AdminDeliveryBoyPage extends ConsumerWidget {
     }
   }
 
-  Future<void> _deleteBoy(BuildContext context, WidgetRef ref, String id, String name) async {
+  Future<void> _deleteBoy(
+      BuildContext context, WidgetRef ref, String id, String name) async {
     final ok = await showConfirmDialog(
       context,
       title: 'Delete Delivery Boy',
-      message: 'Are you sure you want to delete $name? This will immediately lock them out.',
+      message:
+          'Are you sure you want to delete $name? This will immediately lock them out.',
       isDanger: true,
       confirmLabel: 'Delete',
     );

@@ -4,20 +4,20 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
-import '../core/constants/app_constants.dart';
-import '../core/models/models.dart';
+import 'package:healthmubarak/core/constants/app_constants.dart';
+import 'package:healthmubarak/core/models/models.dart';
 
 /// Central Firebase wrapper used by all Riverpod providers.
 class FirebaseService {
-  final FirebaseFirestore _db    = FirebaseFirestore.instance;
-  final FirebaseAuth      _auth  = FirebaseAuth.instance;
-  final FirebaseStorage   _store = FirebaseStorage.instance;
+  final FirebaseFirestore _db = FirebaseFirestore.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final FirebaseStorage _store = FirebaseStorage.instance;
   final _uuid = const Uuid();
 
   // ── Getters ────────────────────────────────────────────────────────────
-  FirebaseFirestore get db    => _db;
-  FirebaseAuth      get auth  => _auth;
-  FirebaseStorage   get store => _store;
+  FirebaseFirestore get db => _db;
+  FirebaseAuth get auth => _auth;
+  FirebaseStorage get store => _store;
 
   // ── Device ID ──────────────────────────────────────────────────────────
   Future<String> getOrCreateDeviceId() async {
@@ -47,7 +47,7 @@ class FirebaseService {
     final prefs = await SharedPreferences.getInstance();
     return {
       'userId': prefs.getString(AppConstants.prefUserId),
-      'role':   prefs.getString(AppConstants.prefRole),
+      'role': prefs.getString(AppConstants.prefRole),
     };
   }
 
@@ -84,7 +84,7 @@ class FirebaseService {
     if (role == AppConstants.roleAdmin || role == AppConstants.roleDelivery) {
       // Single device: always replace
       await ref.update({
-        'activeDevices':   [deviceId],
+        'activeDevices': [deviceId],
         'lastLoginDevice': deviceId,
       });
     } else {
@@ -99,7 +99,7 @@ class FirebaseService {
         devices.add(deviceId);
       }
       await ref.update({
-        'activeDevices':   devices,
+        'activeDevices': devices,
         'lastLoginDevice': deviceId,
       });
     }
@@ -121,8 +121,8 @@ class FirebaseService {
     if (!doc.exists) {
       // First-run: seed defaults
       final defaults = {
-        'phone':  AppConstants.defaultUpiPhone,
-        'upiId':  AppConstants.defaultUpiId,
+        'phone': AppConstants.defaultUpiPhone,
+        'upiId': AppConstants.defaultUpiId,
         'dueDateDay': 5,
       };
       await doc.reference.set(defaults);
@@ -131,10 +131,10 @@ class FirebaseService {
     return doc.data()!;
   }
 
-  Future<void> updatePaymentConfig(Map<String, dynamic> data) =>
-      _db.collection(AppConstants.colAppConfig)
-          .doc(AppConstants.docPaymentConfig)
-          .set(data, SetOptions(merge: true));
+  Future<void> updatePaymentConfig(Map<String, dynamic> data) => _db
+      .collection(AppConstants.colAppConfig)
+      .doc(AppConstants.docPaymentConfig)
+      .set(data, SetOptions(merge: true));
 
   // ── Routes Seeding ─────────────────────────────────────────────────────
   Future<void> seedDefaultRoutes() async {
@@ -143,7 +143,8 @@ class FirebaseService {
       final batch = _db.batch();
       for (final name in AppConstants.defaultRoutes) {
         final ref = _db.collection(AppConstants.colRoutes).doc();
-        batch.set(ref, {'name': name, 'createdAt': FieldValue.serverTimestamp()});
+        batch.set(
+            ref, {'name': name, 'createdAt': FieldValue.serverTimestamp()});
       }
       await batch.commit();
     }

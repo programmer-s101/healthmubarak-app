@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/router/app_router.dart';
-import '../../../core/theme/theme.dart';
-import '../../auth/presentation/auth_provider.dart';
-import '../../../core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/features/auth/presentation/auth_provider.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
 
 class AdminShell extends ConsumerWidget {
   final Widget child;
@@ -28,11 +28,26 @@ class _AdminDrawer extends StatelessWidget {
   const _AdminDrawer({required this.currentLocation, required this.ref});
 
   static const _navItems = [
-    _NavItem(icon: Icons.inventory_2_rounded, label: 'Items',        route: AppRoutes.adminItems),
-    _NavItem(icon: Icons.people_rounded,      label: 'Users',        route: AppRoutes.adminUsers),
-    _NavItem(icon: Icons.receipt_long_rounded,label: 'Orders',       route: AppRoutes.adminOrders),
-    _NavItem(icon: Icons.autorenew_rounded,   label: 'Subscription', route: AppRoutes.adminSubscription),
-    _NavItem(icon: Icons.delivery_dining_rounded, label: 'Delivery Boys', route: AppRoutes.adminDeliveryBoy),
+    _NavItem(
+        icon: Icons.inventory_2_rounded,
+        label: 'Items',
+        route: AppRoutes.adminItems),
+    _NavItem(
+        icon: Icons.people_rounded,
+        label: 'Users',
+        route: AppRoutes.adminUsers),
+    _NavItem(
+        icon: Icons.receipt_long_rounded,
+        label: 'Orders',
+        route: AppRoutes.adminOrders),
+    _NavItem(
+        icon: Icons.autorenew_rounded,
+        label: 'Subscription',
+        route: AppRoutes.adminSubscription),
+    _NavItem(
+        icon: Icons.delivery_dining_rounded,
+        label: 'Delivery Boys',
+        route: AppRoutes.adminDeliveryBoy),
   ];
 
   bool _isActive(String route) => currentLocation.startsWith(route);
@@ -54,7 +69,8 @@ class _AdminDrawer extends StatelessWidget {
             // Nav items
             Expanded(
               child: ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 itemCount: _navItems.length,
                 itemBuilder: (ctx, i) {
                   final item = _navItems[i];
@@ -121,7 +137,8 @@ class _DrawerHeader extends StatelessWidget {
               color: AppColors.primary,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.local_dining_rounded, color: Colors.white, size: 24),
+            child: const Icon(Icons.local_dining_rounded,
+                color: Colors.white, size: 24),
           ),
           const SizedBox(width: 14),
           Column(
@@ -129,11 +146,13 @@ class _DrawerHeader extends StatelessWidget {
             children: [
               Text(
                 'HealthMubarak',
-                style: AppTextStyles.headlineSmall.copyWith(color: Colors.white),
+                style:
+                    AppTextStyles.headlineSmall.copyWith(color: Colors.white),
               ),
               Text(
                 'Admin Dashboard',
-                style: AppTextStyles.bodySmall.copyWith(color: AppColors.drawerTextMuted),
+                style: AppTextStyles.bodySmall
+                    .copyWith(color: AppColors.drawerTextMuted),
               ),
             ],
           ),
@@ -160,8 +179,9 @@ class _DrawerNavTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final activeColor = isDestructive ? AppColors.error : AppColors.primaryLight;
-    final textColor   = isActive
+    final activeColor =
+        isDestructive ? AppColors.error : AppColors.primaryLight;
+    final textColor = isActive
         ? activeColor
         : isDestructive
             ? AppColors.error.withOpacity(0.8)
@@ -171,7 +191,8 @@ class _DrawerNavTile extends StatelessWidget {
       duration: const Duration(milliseconds: 200),
       margin: const EdgeInsets.symmetric(vertical: 2),
       decoration: BoxDecoration(
-        color: isActive ? AppColors.primary.withOpacity(0.4) : Colors.transparent,
+        color:
+            isActive ? AppColors.primary.withOpacity(0.4) : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
       ),
       child: ListTile(
@@ -203,7 +224,8 @@ class _NavItem {
   final IconData icon;
   final String label;
   final String route;
-  const _NavItem({required this.icon, required this.label, required this.route});
+  const _NavItem(
+      {required this.icon, required this.label, required this.route});
 }
 
 // ── Shared Admin AppBar builder ─────────────────────────────────────────────

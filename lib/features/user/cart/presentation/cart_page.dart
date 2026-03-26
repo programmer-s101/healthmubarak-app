@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import '../../../../core/theme/theme.dart';
-import '../../../../core/widgets/app_button.dart';
-import '../../../../core/widgets/app_dialogs.dart';
-import '../../../../core/router/app_router.dart';
-import '../providers/cart_provider.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/widgets/app_button.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/features/user/cart/providers/cart_provider.dart';
 
 class CartPage extends ConsumerWidget {
   const CartPage({super.key});
@@ -30,11 +30,15 @@ class CartPage extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.shopping_basket_outlined, size: 80, color: AppColors.border),
+                    const Icon(Icons.shopping_basket_outlined,
+                        size: 80, color: AppColors.border),
                     const SizedBox(height: 16),
-                    Text('Your cart is empty', style: AppTextStyles.headlineMedium),
+                    const Text('Your cart is empty',
+                        style: AppTextStyles.headlineMedium),
                     const SizedBox(height: 8),
-                    Text('Add items from the menu to see them here.', style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary)),
+                    Text('Add items from the menu to see them here.',
+                        style: AppTextStyles.bodyMedium
+                            .copyWith(color: AppColors.textSecondary)),
                     const SizedBox(height: 32),
                     AppButton(
                       label: 'Browse Menu',
@@ -51,7 +55,8 @@ class CartPage extends ConsumerWidget {
                       padding: const EdgeInsets.all(16),
                       itemCount: items.length,
                       separatorBuilder: (_, __) => const SizedBox(height: 12),
-                      itemBuilder: (ctx, i) => _CartItemCard(cartItem: items[i]),
+                      itemBuilder: (ctx, i) =>
+                          _CartItemCard(cartItem: items[i]),
                     ),
                   ),
                   // Bottom Chekout Bar
@@ -66,7 +71,8 @@ class CartPage extends ConsumerWidget {
                           offset: const Offset(0, -10),
                         )
                       ],
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+                      borderRadius:
+                          const BorderRadius.vertical(top: Radius.circular(24)),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -74,10 +80,12 @@ class CartPage extends ConsumerWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text('Total Amount', style: AppTextStyles.headlineMedium),
+                            const Text('Total Amount',
+                                style: AppTextStyles.headlineMedium),
                             Text(
                               '₹${cartState.totalPrice.toStringAsFixed(0)}',
-                              style: AppTextStyles.displaySmall.copyWith(color: AppColors.primary),
+                              style: AppTextStyles.displaySmall
+                                  .copyWith(color: AppColors.primary),
                             ),
                           ],
                         ),
@@ -89,16 +97,22 @@ class CartPage extends ConsumerWidget {
                             final ok = await showConfirmDialog(
                               context,
                               title: 'Confirm Order',
-                              message: 'Place order for ₹${cartState.totalPrice.toStringAsFixed(0)}?',
+                              message:
+                                  'Place order for ₹${cartState.totalPrice.toStringAsFixed(0)}?',
                               confirmLabel: 'Place Order',
                             );
                             if (ok) {
-                              final success = await ref.read(cartProvider.notifier).placeOrder();
+                              final success = await ref
+                                  .read(cartProvider.notifier)
+                                  .placeOrder();
                               if (success && context.mounted) {
-                                showSuccessSnack(context, 'Order placed successfully! 🥗');
-                                context.go(AppRoutes.userStatus); // Redirect to Status tab
+                                showSuccessSnack(
+                                    context, 'Order placed successfully! 🥗');
+                                context.go(AppRoutes
+                                    .userStatus); // Redirect to Status tab
                               } else if (context.mounted) {
-                                showErrorSnack(context, 'Failed to place order. Try again.');
+                                showErrorSnack(context,
+                                    'Failed to place order. Try again.');
                               }
                             }
                           },
@@ -139,8 +153,10 @@ class _CartItemCard extends ConsumerWidget {
               height: 80,
               color: AppColors.surfaceVariant,
               child: item.imageUrl.isNotEmpty
-                  ? CachedNetworkImage(imageUrl: item.imageUrl, fit: BoxFit.cover)
-                  : const Icon(Icons.fastfood_rounded, color: AppColors.textHint),
+                  ? CachedNetworkImage(
+                      imageUrl: item.imageUrl, fit: BoxFit.cover)
+                  : const Icon(Icons.fastfood_rounded,
+                      color: AppColors.textHint),
             ),
           ),
           const SizedBox(width: 16),
@@ -149,14 +165,16 @@ class _CartItemCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.name, style: AppTextStyles.headlineSmall, maxLines: 1),
+                Text(item.name,
+                    style: AppTextStyles.headlineSmall, maxLines: 1),
                 const SizedBox(height: 4),
                 Text(
                   '₹${cartItem.totalPrice.toStringAsFixed(0)}',
-                  style: AppTextStyles.titleMedium.copyWith(color: AppColors.primary),
+                  style: AppTextStyles.titleMedium
+                      .copyWith(color: AppColors.primary),
                 ),
                 const SizedBox(height: 12),
-                
+
                 // Stepper or Fixed Qty
                 if (item.isQuantityEditable) ...[
                   Row(
@@ -164,8 +182,10 @@ class _CartItemCard extends ConsumerWidget {
                       _StepperBtn(
                         icon: Icons.remove_rounded,
                         onTap: () {
-                           final nq = cartItem.quantity - item.stepSize;
-                           ref.read(cartProvider.notifier).updateQuantity(item.id, nq);
+                          final nq = cartItem.quantity - item.stepSize;
+                          ref
+                              .read(cartProvider.notifier)
+                              .updateQuantity(item.id, nq);
                         },
                       ),
                       Padding(
@@ -178,14 +198,18 @@ class _CartItemCard extends ConsumerWidget {
                       _StepperBtn(
                         icon: Icons.add_rounded,
                         onTap: () {
-                           final nq = cartItem.quantity + item.stepSize;
-                           ref.read(cartProvider.notifier).updateQuantity(item.id, nq);
+                          final nq = cartItem.quantity + item.stepSize;
+                          ref
+                              .read(cartProvider.notifier)
+                              .updateQuantity(item.id, nq);
                         },
                       ),
                       const Spacer(),
                       IconButton(
-                        icon: const Icon(Icons.delete_outline_rounded, color: AppColors.error),
-                        onPressed: () => ref.read(cartProvider.notifier).removeItem(item.id),
+                        icon: const Icon(Icons.delete_outline_rounded,
+                            color: AppColors.error),
+                        onPressed: () =>
+                            ref.read(cartProvider.notifier).removeItem(item.id),
                       ),
                     ],
                   )
@@ -194,16 +218,21 @@ class _CartItemCard extends ConsumerWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(color: AppColors.surfaceVariant, borderRadius: BorderRadius.circular(6)),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                            color: AppColors.surfaceVariant,
+                            borderRadius: BorderRadius.circular(6)),
                         child: Text(
                           'Fixed: ${cartItem.displayQty}',
                           style: AppTextStyles.labelMedium,
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete_outline_rounded, color: AppColors.error),
-                        onPressed: () => ref.read(cartProvider.notifier).removeItem(item.id),
+                        icon: const Icon(Icons.delete_outline_rounded,
+                            color: AppColors.error),
+                        onPressed: () =>
+                            ref.read(cartProvider.notifier).removeItem(item.id),
                       ),
                     ],
                   ),

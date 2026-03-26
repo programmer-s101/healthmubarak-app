@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import '../core/constants/app_constants.dart';
+import 'package:healthmubarak/core/constants/app_constants.dart';
 
 class WhatsAppService {
   final String _accessToken;
@@ -19,8 +19,8 @@ class WhatsAppService {
     // Format phone (remove + if any)
     final formattedPhone = to.replaceFirst('+', '');
 
-    final url = Uri.parse(
-        'https://graph.facebook.com/$_version/$_phoneId/messages');
+    final url =
+        Uri.parse('https://graph.facebook.com/$_version/$_phoneId/messages');
 
     final response = await http.post(
       url,
@@ -38,7 +38,8 @@ class WhatsAppService {
 
     if (response.statusCode != 200) {
       final error = jsonDecode(response.body);
-      throw Exception('WhatsApp API Error: ${error['error']['message'] ?? response.body}');
+      throw Exception(
+          'WhatsApp API Error: ${error['error']['message'] ?? response.body}');
     }
   }
 

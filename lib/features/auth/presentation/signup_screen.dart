@@ -3,12 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../../../core/router/app_router.dart';
-import '../../../core/theme/theme.dart';
-import '../../../core/widgets/app_button.dart';
-import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/app_dialogs.dart';
-import 'auth_provider.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/widgets/app_button.dart';
+import 'package:healthmubarak/core/widgets/app_text_field.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/features/auth/presentation/auth_provider.dart';
 
 class SignUpScreen extends ConsumerStatefulWidget {
   final String? phone;
@@ -21,10 +21,10 @@ class SignUpScreen extends ConsumerStatefulWidget {
 }
 
 class _SignUpScreenState extends ConsumerState<SignUpScreen> {
-  final _nameCtrl  = TextEditingController();
+  final _nameCtrl = TextEditingController();
   final _phoneCtrl = TextEditingController();
-  final _formKey   = GlobalKey<FormState>();
-  bool _isLoading  = false;
+  final _formKey = GlobalKey<FormState>();
+  bool _isLoading = false;
 
   @override
   void initState() {
@@ -64,10 +64,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   Future<void> _completeSignUp(String uid) async {
     setState(() => _isLoading = true);
     final user = await ref.read(authProvider.notifier).signUp(
-      name:  _nameCtrl.text.trim(),
-      phone: _phoneCtrl.text.trim(),
-      uid:   uid,
-    );
+          name: _nameCtrl.text.trim(),
+          phone: _phoneCtrl.text.trim(),
+          uid: uid,
+        );
     if (!mounted) return;
     setState(() => _isLoading = false);
     if (user != null) {
@@ -91,7 +91,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         foregroundColor: AppColors.textPrimary,
         title: Text(
           'Create Account',
-          style: AppTextStyles.headlineMedium.copyWith(color: AppColors.textPrimary),
+          style: AppTextStyles.headlineMedium
+              .copyWith(color: AppColors.textPrimary),
         ),
       ),
       body: SafeArea(
@@ -122,19 +123,22 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                         ),
                       ],
                     ),
-                    child: const Icon(Icons.person_rounded, color: Colors.white, size: 36),
+                    child: const Icon(Icons.person_rounded,
+                        color: Colors.white, size: 36),
                   ),
                 ),
                 const SizedBox(height: 28),
 
                 Text(
                   'Join HealthMubarak 🥗',
-                  style: AppTextStyles.headlineLarge.copyWith(color: AppColors.textPrimary),
+                  style: AppTextStyles.headlineLarge
+                      .copyWith(color: AppColors.textPrimary),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   'Fill in your details to get started.',
-                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+                  style: AppTextStyles.bodyMedium
+                      .copyWith(color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: 32),
 
@@ -144,8 +148,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   hint: 'eg. Ahmed Khan',
                   prefixIcon: Icons.badge_rounded,
                   textInputAction: TextInputAction.next,
-                  validator: (v) =>
-                      v == null || v.trim().isEmpty ? 'Enter your full name' : null,
+                  validator: (v) => v == null || v.trim().isEmpty
+                      ? 'Enter your full name'
+                      : null,
                 ),
                 const SizedBox(height: 16),
 
@@ -181,7 +186,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     onPressed: () => context.pop(),
                     child: Text(
                       'Already have an account? Sign In',
-                      style: AppTextStyles.labelLarge.copyWith(color: AppColors.primary),
+                      style: AppTextStyles.labelLarge
+                          .copyWith(color: AppColors.primary),
                     ),
                   ),
                 ),

@@ -1,12 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../../../core/constants/app_constants.dart';
-import '../../../../core/models/user_model.dart';
-import '../../../../core/providers/core_providers.dart';
-import '../../../../core/providers/whatsapp_provider.dart';
+import 'package:healthmubarak/core/constants/app_constants.dart';
+import 'package:healthmubarak/core/models/user_model.dart';
+import 'package:healthmubarak/core/providers/core_providers.dart';
+import 'package:healthmubarak/core/providers/whatsapp_provider.dart';
 
 // Stream of all regular users
-final adminUsersListProvider = StreamProvider.autoDispose<List<UserModel>>((ref) {
+final adminUsersListProvider =
+    StreamProvider.autoDispose<List<UserModel>>((ref) {
   final db = ref.watch(firebaseServiceProvider).db;
   return db
       .collection(AppConstants.colUsers)
@@ -16,18 +17,20 @@ final adminUsersListProvider = StreamProvider.autoDispose<List<UserModel>>((ref)
       // though server-side is preferred for large datasets.
       .snapshots()
       .map((snap) {
-        final users = snap.docs.map((doc) => UserModel.fromFirestore(doc)).toList();
-        // Sort: Active users first, then by creation date
-        users.sort((a, b) {
-          if (a.isActive && !b.isActive) return -1;
-          if (!a.isActive && b.isActive) return 1;
-          return (b.createdAt ?? DateTime.now()).compareTo(a.createdAt ?? DateTime.now());
-        });
-        return users;
-      });
+    final users = snap.docs.map((doc) => UserModel.fromFirestore(doc)).toList();
+    // Sort: Active users first, then by creation date
+    users.sort((a, b) {
+      if (a.isActive && !b.isActive) return -1;
+      if (!a.isActive && b.isActive) return 1;
+      return (b.createdAt ?? DateTime.now())
+          .compareTo(a.createdAt ?? DateTime.now());
+    });
+    return users;
+  });
 });
 
-final adminSingleUserProvider = FutureProvider.autoDispose.family<UserModel?, String>((ref, id) async {
+final adminSingleUserProvider =
+    FutureProvider.autoDispose.family<UserModel?, String>((ref, id) async {
   return ref.read(firebaseServiceProvider).getUserById(id);
 });
 
@@ -89,14 +92,14 @@ class AdminUsersNotifier extends StateNotifier<AsyncValue<void>> {
     try {
       final fs = _ref.read(firebaseServiceProvider);
       final wa = _ref.read(whatsAppServiceProvider);
-      
+
       // 1. Fetch user data for name/phone/balance
       final user = await fs.getUserById(userId);
       if (user == null) throw Exception('User not found');
-      
+
       // 2. Fetch payment config for UPI details
       final config = await fs.getPaymentConfig();
-      
+
       // 3. Send WhatsApp directly (Spark Migration)
       // NOTE: We keep it modular so this can be moved back to functions later.
       await wa.sendBillingReminder(
@@ -106,7 +109,7 @@ class AdminUsersNotifier extends StateNotifier<AsyncValue<void>> {
         upiId: config['upiId'] ?? AppConstants.defaultUpiId,
         upiPhone: config['phone'] ?? AppConstants.defaultUpiPhone,
       );
-      
+
       // 4. Optionally log to mailQueue for history/audit
       await fs.db.collection('mailQueue').add({
         'to': userId,
@@ -120,6 +123,7 @@ class AdminUsersNotifier extends StateNotifier<AsyncValue<void>> {
   }
 }
 
-final adminUsersProvider = StateNotifierProvider<AdminUsersNotifier, AsyncValue<void>>((ref) {
+final adminUsersProvider =
+    StateNotifierProvider<AdminUsersNotifier, AsyncValue<void>>((ref) {
   return AdminUsersNotifier(ref);
 });

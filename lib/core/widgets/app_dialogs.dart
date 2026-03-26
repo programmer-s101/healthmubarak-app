@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_text_styles.dart';
-import 'app_button.dart';
+import 'package:healthmubarak/core/theme/app_colors.dart';
+import 'package:healthmubarak/core/theme/app_text_styles.dart';
+import 'package:healthmubarak/core/widgets/app_button.dart';
 
 /// Standard confirmation dialog used throughout the app.
 /// Usage: await showConfirmDialog(context, title: ..., message: ...)
@@ -10,7 +10,7 @@ Future<bool> showConfirmDialog(
   required String title,
   required String message,
   String confirmLabel = 'Yes',
-  String cancelLabel  = 'No',
+  String cancelLabel = 'No',
   Color? confirmColor,
   bool isDanger = false,
 }) async {
@@ -48,7 +48,8 @@ class _ConfirmDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cColor = confirmColor ?? (isDanger ? AppColors.error : AppColors.primary);
+    final cColor =
+        confirmColor ?? (isDanger ? AppColors.error : AppColors.primary);
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       backgroundColor: AppColors.surface,
@@ -80,7 +81,8 @@ class _ConfirmDialog extends StatelessWidget {
       ),
       content: Text(
         message,
-        style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+        style:
+            AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
       ),
       actions: [
         Row(
@@ -132,7 +134,8 @@ class LoadingOverlay extends StatelessWidget {
             color: Colors.black.withOpacity(0.3),
             child: Center(
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
                   borderRadius: BorderRadius.circular(16),
@@ -176,7 +179,8 @@ void showSuccessSnack(BuildContext context, String msg) {
       SnackBar(
         content: Row(
           children: [
-            const Icon(Icons.check_circle_outline, color: Colors.white, size: 18),
+            const Icon(Icons.check_circle_outline,
+                color: Colors.white, size: 18),
             const SizedBox(width: 8),
             Expanded(child: Text(msg)),
           ],

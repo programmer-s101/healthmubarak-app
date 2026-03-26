@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/router/app_router.dart';
-import '../../../core/theme/theme.dart';
-import '../../auth/presentation/auth_provider.dart';
-import '../../../core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/features/auth/presentation/auth_provider.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
 
 class DeliveryShell extends ConsumerWidget {
   final Widget child;

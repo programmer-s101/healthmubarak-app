@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import '../../../../core/router/app_router.dart';
-import '../../../../core/theme/theme.dart';
-import '../../../../core/models/order_model.dart';
-import '../providers/admin_orders_provider.dart';
-import '../../presentation/admin_shell.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/models/order_model.dart';
+import 'package:healthmubarak/features/admin/orders/providers/admin_orders_provider.dart';
+import 'package:healthmubarak/features/admin/presentation/admin_shell.dart';
 
 class AdminOrdersPage extends ConsumerStatefulWidget {
   const AdminOrdersPage({super.key});
@@ -15,7 +15,8 @@ class AdminOrdersPage extends ConsumerStatefulWidget {
   ConsumerState<AdminOrdersPage> createState() => _AdminOrdersPageState();
 }
 
-class _AdminOrdersPageState extends ConsumerState<AdminOrdersPage> with SingleTickerProviderStateMixin {
+class _AdminOrdersPageState extends ConsumerState<AdminOrdersPage>
+    with SingleTickerProviderStateMixin {
   late TabController _tabCtrl;
 
   @override
@@ -64,7 +65,8 @@ class _AdminOrdersPageState extends ConsumerState<AdminOrdersPage> with SingleTi
                         ),
                         child: Text(
                           pendingCount > 9 ? '9+' : pendingCount.toString(),
-                          style: AppTextStyles.labelSmall.copyWith(color: Colors.white, fontSize: 10),
+                          style: AppTextStyles.labelSmall
+                              .copyWith(color: Colors.white, fontSize: 10),
                         ),
                       ),
                     ],
@@ -78,8 +80,12 @@ class _AdminOrdersPageState extends ConsumerState<AdminOrdersPage> with SingleTi
             child: TabBarView(
               controller: _tabCtrl,
               children: [
-                _OrderList(streamProvider: adminPendingOrdersProvider, isPending: true),
-                _OrderList(streamProvider: adminCompletedOrdersProvider, isPending: false),
+                _OrderList(
+                    streamProvider: adminPendingOrdersProvider,
+                    isPending: true),
+                _OrderList(
+                    streamProvider: adminCompletedOrdersProvider,
+                    isPending: false),
               ],
             ),
           ),
@@ -107,15 +113,20 @@ class _OrderList extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
-                  isPending ? Icons.inventory_2_rounded : Icons.check_circle_rounded,
+                  isPending
+                      ? Icons.inventory_2_rounded
+                      : Icons.check_circle_rounded,
                   size: 64,
                   color: AppColors.border,
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  isPending ? 'No pending orders.\nGreat job!' : 'No completed orders yet.',
+                  isPending
+                      ? 'No pending orders.\nGreat job!'
+                      : 'No completed orders yet.',
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.bodyLarge.copyWith(color: AppColors.textSecondary),
+                  style: AppTextStyles.bodyLarge
+                      .copyWith(color: AppColors.textSecondary),
                 ),
               ],
             ),
@@ -126,10 +137,12 @@ class _OrderList extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           itemCount: orders.length,
           separatorBuilder: (_, __) => const SizedBox(height: 12),
-          itemBuilder: (ctx, i) => _OrderCard(order: orders[i], isPending: isPending),
+          itemBuilder: (ctx, i) =>
+              _OrderCard(order: orders[i], isPending: isPending),
         );
       },
-      loading: () => const Center(child: CircularProgressIndicator(color: AppColors.primary)),
+      loading: () => const Center(
+          child: CircularProgressIndicator(color: AppColors.primary)),
       error: (e, _) => Center(child: Text('Error: $e')),
     );
   }
@@ -152,7 +165,8 @@ class _OrderCard extends StatelessWidget {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isPending ? AppColors.warning.withOpacity(0.5) : AppColors.border,
+          color:
+              isPending ? AppColors.warning.withOpacity(0.5) : AppColors.border,
           width: isPending ? 1.5 : 1,
         ),
         boxShadow: [
@@ -167,7 +181,8 @@ class _OrderCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          onTap: () => context.go(AppRoutes.adminOrderDetail.replaceFirst(':orderId', order.id)),
+          onTap: () => context.go(
+              AppRoutes.adminOrderDetail.replaceFirst(':orderId', order.id)),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -178,36 +193,44 @@ class _OrderCard extends StatelessWidget {
                   children: [
                     Text(
                       order.userName,
-                      style: AppTextStyles.headlineSmall.copyWith(color: AppColors.textPrimary),
+                      style: AppTextStyles.headlineSmall
+                          .copyWith(color: AppColors.textPrimary),
                     ),
                     Text(
                       '₹${order.totalAmount.toStringAsFixed(0)}',
-                      style: AppTextStyles.headlineMedium.copyWith(color: AppColors.primary),
+                      style: AppTextStyles.headlineMedium
+                          .copyWith(color: AppColors.primary),
                     ),
                   ],
                 ),
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    const Icon(Icons.phone_iphone_rounded, size: 14, color: AppColors.textSecondary),
+                    const Icon(Icons.phone_iphone_rounded,
+                        size: 14, color: AppColors.textSecondary),
                     const SizedBox(width: 4),
-                    Text(order.userPhone, style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary)),
+                    Text(order.userPhone,
+                        style: AppTextStyles.bodySmall
+                            .copyWith(color: AppColors.textSecondary)),
                     const Spacer(),
-                    Text(date, style: AppTextStyles.labelSmall.copyWith(color: AppColors.textHint)),
+                    Text(date,
+                        style: AppTextStyles.labelSmall
+                            .copyWith(color: AppColors.textHint)),
                   ],
                 ),
                 const SizedBox(height: 12),
                 const Divider(height: 1),
                 const SizedBox(height: 12),
-                
+
                 // Items Summary
                 Text(
                   order.itemsSummary,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+                  style: AppTextStyles.bodyMedium
+                      .copyWith(color: AppColors.textSecondary),
                 ),
-                
+
                 if (isPending) ...[
                   const SizedBox(height: 16),
                   Container(
@@ -220,7 +243,8 @@ class _OrderCard extends StatelessWidget {
                     alignment: Alignment.center,
                     child: Text(
                       'Tap to View & Complete',
-                      style: AppTextStyles.labelMedium.copyWith(color: AppColors.primary),
+                      style: AppTextStyles.labelMedium
+                          .copyWith(color: AppColors.primary),
                     ),
                   ),
                 ],

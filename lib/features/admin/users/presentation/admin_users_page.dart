@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/router/app_router.dart';
-import '../../../../core/theme/theme.dart';
-import '../../../../core/widgets/app_dialogs.dart';
-import '../../../../core/widgets/app_text_field.dart';
-import '../../../../core/models/user_model.dart';
-import '../providers/admin_users_provider.dart';
-import '../../presentation/admin_shell.dart';
+import 'package:healthmubarak/core/router/app_router.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/core/widgets/app_text_field.dart';
+import 'package:healthmubarak/core/models/user_model.dart';
+import 'package:healthmubarak/features/admin/users/providers/admin_users_provider.dart';
+import 'package:healthmubarak/features/admin/presentation/admin_shell.dart';
 
 class AdminUsersPage extends ConsumerStatefulWidget {
   const AdminUsersPage({super.key});
@@ -46,7 +46,8 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                 label: 'Search Users',
                 hint: 'Search by Name or +91 Phone',
                 prefixIcon: Icons.search_rounded,
-                onChanged: (val) => setState(() => _searchQuery = val.trim().toLowerCase()),
+                onChanged: (val) =>
+                    setState(() => _searchQuery = val.trim().toLowerCase()),
                 suffix: _searchQuery.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear_rounded),
@@ -58,33 +59,36 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                     : null,
               ),
             ),
-  
+
             // List
             Expanded(
               child: usersAsync.when(
                 data: (users) {
                   final filtered = users.where((u) {
                     return u.name.toLowerCase().contains(_searchQuery) ||
-                           u.phone.contains(_searchQuery);
+                        u.phone.contains(_searchQuery);
                   }).toList();
-  
+
                   if (filtered.isEmpty) {
                     return Center(
                       child: Text(
                         'No users found.',
-                        style: AppTextStyles.bodyLarge.copyWith(color: AppColors.textSecondary),
+                        style: AppTextStyles.bodyLarge
+                            .copyWith(color: AppColors.textSecondary),
                       ),
                     );
                   }
-  
+
                   return ListView.separated(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     itemCount: filtered.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 12),
                     itemBuilder: (ctx, i) => _UserCard(user: filtered[i]),
                   );
                 },
-                loading: () => const Center(child: CircularProgressIndicator(color: AppColors.primary)),
+                loading: () => const Center(
+                    child: CircularProgressIndicator(color: AppColors.primary)),
                 error: (e, _) => Center(child: Text('Error: $e')),
               ),
             ),
@@ -104,7 +108,8 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
     final confirmed = await showConfirmDialog(
       context,
       title: 'Send Bulk Reminders?',
-      message: 'This will send WhatsApp billing alerts to ALL users with a negative balance. Continue?',
+      message:
+          'This will send WhatsApp billing alerts to ALL users with a negative balance. Continue?',
     );
 
     if (confirmed) {
@@ -127,7 +132,8 @@ class _UserCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final activeStatusColor = user.isActive ? AppColors.success : AppColors.error;
+    final activeStatusColor =
+        user.isActive ? AppColors.success : AppColors.error;
 
     return Container(
       decoration: BoxDecoration(
@@ -146,7 +152,8 @@ class _UserCard extends ConsumerWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          onTap: () => context.go(AppRoutes.adminUserProfile.replaceFirst(':userId', user.id)),
+          onTap: () => context
+              .go(AppRoutes.adminUserProfile.replaceFirst(':userId', user.id)),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
@@ -159,7 +166,8 @@ class _UserCard extends ConsumerWidget {
                       backgroundColor: AppColors.primaryContainer,
                       child: Text(
                         user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
-                        style: AppTextStyles.headlineMedium.copyWith(color: AppColors.primary),
+                        style: AppTextStyles.headlineMedium
+                            .copyWith(color: AppColors.primary),
                       ),
                     ),
                     Positioned(
@@ -171,7 +179,8 @@ class _UserCard extends ConsumerWidget {
                         decoration: BoxDecoration(
                           color: activeStatusColor,
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.surface, width: 2),
+                          border:
+                              Border.all(color: AppColors.surface, width: 2),
                         ),
                       ),
                     ),
@@ -186,18 +195,21 @@ class _UserCard extends ConsumerWidget {
                     children: [
                       Text(
                         user.name,
-                        style: AppTextStyles.headlineSmall.copyWith(color: AppColors.textPrimary),
+                        style: AppTextStyles.headlineSmall
+                            .copyWith(color: AppColors.textPrimary),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          const Icon(Icons.phone_iphone_rounded, size: 14, color: AppColors.textSecondary),
+                          const Icon(Icons.phone_iphone_rounded,
+                              size: 14, color: AppColors.textSecondary),
                           const SizedBox(width: 4),
                           Text(
                             user.phone,
-                            style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
+                            style: AppTextStyles.bodySmall
+                                .copyWith(color: AppColors.textSecondary),
                           ),
                         ],
                       ),
@@ -205,7 +217,9 @@ class _UserCard extends ConsumerWidget {
                       Text(
                         'Bal: ₹${user.balance.toStringAsFixed(0)}',
                         style: AppTextStyles.labelMedium.copyWith(
-                          color: user.balance < 0 ? AppColors.error : AppColors.success,
+                          color: user.balance < 0
+                              ? AppColors.error
+                              : AppColors.success,
                         ),
                       ),
                     ],
@@ -214,7 +228,8 @@ class _UserCard extends ConsumerWidget {
 
                 // Quick Action: Call
                 IconButton(
-                  icon: const Icon(Icons.call_rounded, color: AppColors.primary),
+                  icon:
+                      const Icon(Icons.call_rounded, color: AppColors.primary),
                   onPressed: () {
                     // In a real app, use url_launcher to dial
                     showSuccessSnack(context, 'Dialing ${user.phone}...');

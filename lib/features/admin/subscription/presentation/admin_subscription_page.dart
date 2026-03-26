@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/theme/theme.dart';
-import '../../../../core/widgets/app_button.dart';
-import '../../../../core/widgets/app_text_field.dart';
-import '../../../../core/widgets/app_dialogs.dart';
-import '../providers/admin_subscription_provider.dart';
-import '../../presentation/admin_shell.dart';
+import 'package:healthmubarak/core/theme/theme.dart';
+import 'package:healthmubarak/core/widgets/app_button.dart';
+import 'package:healthmubarak/core/widgets/app_text_field.dart';
+import 'package:healthmubarak/core/widgets/app_dialogs.dart';
+import 'package:healthmubarak/features/admin/subscription/providers/admin_subscription_provider.dart';
+import 'package:healthmubarak/features/admin/presentation/admin_shell.dart';
 
 class AdminSubscriptionPage extends ConsumerStatefulWidget {
   const AdminSubscriptionPage({super.key});
 
   @override
-  ConsumerState<AdminSubscriptionPage> createState() => _AdminSubscriptionPageState();
+  ConsumerState<AdminSubscriptionPage> createState() =>
+      _AdminSubscriptionPageState();
 }
 
-class _AdminSubscriptionPageState extends ConsumerState<AdminSubscriptionPage> with SingleTickerProviderStateMixin {
+class _AdminSubscriptionPageState extends ConsumerState<AdminSubscriptionPage>
+    with SingleTickerProviderStateMixin {
   late TabController _tabCtrl;
 
   @override
@@ -68,7 +70,7 @@ class _AdminSubscriptionPageState extends ConsumerState<AdminSubscriptionPage> w
 
   Widget _buildProfilesTab() {
     final subsAsync = ref.watch(adminSubscriptionsProvider);
-    
+
     return subsAsync.when(
       data: (subs) {
         if (subs.isEmpty) {
@@ -95,24 +97,31 @@ class _AdminSubscriptionPageState extends ConsumerState<AdminSubscriptionPage> w
                     children: [
                       Text(sub.userName, style: AppTextStyles.titleMedium),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
                           color: AppColors.surfaceVariant,
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        child: Text(sub.route, style: AppTextStyles.labelMedium.copyWith(color: AppColors.primary)),
+                        child: Text(sub.route,
+                            style: AppTextStyles.labelMedium
+                                .copyWith(color: AppColors.primary)),
                       ),
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Text('${sub.itemName} - ${sub.quantity} ${sub.unit}', style: AppTextStyles.bodyMedium),
+                  Text('${sub.itemName} - ${sub.quantity} ${sub.unit}',
+                      style: AppTextStyles.bodyMedium),
                   const SizedBox(height: 12),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       TextButton.icon(
-                        icon: const Icon(Icons.cancel_rounded, color: AppColors.error, size: 18),
-                        label: Text('Stop', style: AppTextStyles.labelMedium.copyWith(color: AppColors.error)),
+                        icon: const Icon(Icons.cancel_rounded,
+                            color: AppColors.error, size: 18),
+                        label: Text('Stop',
+                            style: AppTextStyles.labelMedium
+                                .copyWith(color: AppColors.error)),
                         onPressed: () => _stopSub(sub.id, sub.userName),
                       ),
                     ],
@@ -143,7 +152,7 @@ class _AdminSubscriptionPageState extends ConsumerState<AdminSubscriptionPage> w
 
   Widget _buildRoutesTab() {
     final routesAsync = ref.watch(adminRoutesProvider);
-    
+
     return Column(
       children: [
         Padding(
@@ -170,7 +179,8 @@ class _AdminSubscriptionPageState extends ConsumerState<AdminSubscriptionPage> w
                     contentPadding: EdgeInsets.zero,
                     title: Text(route.name, style: AppTextStyles.bodyLarge),
                     trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline_rounded, color: AppColors.error),
+                      icon: const Icon(Icons.delete_outline_rounded,
+                          color: AppColors.error),
                       onPressed: () => _deleteRoute(route.id, route.name),
                     ),
                   );
@@ -197,8 +207,12 @@ class _AdminSubscriptionPageState extends ConsumerState<AdminSubscriptionPage> w
           autofocus: true,
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          ElevatedButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Add')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          ElevatedButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Add')),
         ],
       ),
     );
@@ -221,19 +235,22 @@ class _AdminSubscriptionPageState extends ConsumerState<AdminSubscriptionPage> w
 
   Widget _buildBulkBillTab() {
     final ctrl = TextEditingController(
-      text: 'Hello [Customer Name],\nYour total pending amount is ₹[Balance]. Please clear the payment at the earliest.\n\nUPI: [UPI ID]\nPhone: [Phone Number]',
+      text:
+          'Hello [Customer Name],\nYour total pending amount is ₹[Balance]. Please clear the payment at the earliest.\n\nUPI: [UPI ID]\nPhone: [Phone Number]',
     );
-    
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Send Bill to All (Pending Balances)', style: AppTextStyles.headlineSmall),
+          const Text('Send Bill to All (Pending Balances)',
+              style: AppTextStyles.headlineSmall),
           const SizedBox(height: 12),
           Text(
             'This action will automatically gather all users with a negative balance (pending dues), append their current active subscription and pending orders total, and send a WhatsApp message to each.',
-            style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+            style: AppTextStyles.bodyMedium
+                .copyWith(color: AppColors.textSecondary),
           ),
           const SizedBox(height: 24),
           AppTextField(
@@ -255,11 +272,14 @@ class _AdminSubscriptionPageState extends ConsumerState<AdminSubscriptionPage> w
               final ok = await showConfirmDialog(
                 context,
                 title: 'Send Bulk Bills',
-                message: 'Are you sure you want to send WhatsApp bills to ALL users with pending balances? This cannot be undone.',
+                message:
+                    'Are you sure you want to send WhatsApp bills to ALL users with pending balances? This cannot be undone.',
                 confirmLabel: 'Send Bills',
               );
               if (ok && mounted) {
-                ref.read(adminSubscriptionNotifierProvider.notifier).sendBillToAll(ctrl.text);
+                ref
+                    .read(adminSubscriptionNotifierProvider.notifier)
+                    .sendBillToAll(ctrl.text);
                 showSuccessSnack(context, 'Bulk bill generation queued!');
               }
             },
